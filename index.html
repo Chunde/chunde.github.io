@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chunde Huang — Software Engineer &amp; Physicist</title>
+  <style>
+    :root {
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --accent: #2563eb;
+      --line: #e5e7eb;
+      --bg: #f8fafc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 24px;
+    }
+    header {
+      text-align: center;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 24px;
+    }
+    h1 {
+      font-size: 2.4rem;
+      margin: 0 0 6px;
+      font-weight: 700;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.1rem;
+      margin: 0 0 8px;
+    }
+    .contact {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .contact a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    .contact a:hover { text-decoration: underline; }
+    section {
+      margin-bottom: 28px;
+    }
+    h2 {
+      font-size: 1.3rem;
+      margin: 0 0 12px;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 6px;
+      font-weight: 600;
+    }
+    .item {
+      margin-bottom: 18px;
+    }
+    .item-title {
+      font-weight: 600;
+      font-size: 1.05rem;
+    }
+    .item-meta {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 2px;
+    }
+    .item-body {
+      margin-top: 6px;
+      font-size: 0.95rem;
+    }
+    ul {
+      margin: 6px 0 0;
+      padding-left: 20px;
+    }
+    li {
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .tag {
+      display: inline-block;
+      background: #eef2ff;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-size: 0.85rem;
+      margin: 2px 2px 2px 0;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 24px;
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+    }
+    @media print {
+      body { background: #fff; }
+      .wrap { padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <header>
+      <h1>Chunde Huang</h1>
+      <p class="subtitle">Software Engineer &amp; Physicist</p>
+      <p class="contact">
+        <a href="mailto:xmuhcd@msn.com">xmuhcd@msn.com</a>
+        <a href="https://www.linkedin.com/in/chunde/" target="_blank">LinkedIn</a>
+        <a href="https://github.com/Chunde" target="_blank">GitHub</a>
+        <a href="https://www.mpi.ai/" target="_blank">mpi.ai</a>
+        <span>San Francisco, California, USA</span>
+      </p>
+    </header>
+
+    <section>
+      <h2>Summary</h2>
+      <p>
+        Seasoned software engineer with over ten years of experience in C++/C#/Python.
+        In 2013 I moved from industry into academia to pursue a Ph.D. in physics,
+        expanding my expertise into quantum computing, cold-atom experiments, and the
+        quantum simulation of superfluidity. My interdisciplinary background positions
+        me to tackle challenging work in quantum computing, artificial intelligence,
+        robotics, and biological engineering.
+      </p>
+    </section>
+
+    <section>
+      <h2>Experience</h2>
+      <div class="item">
+        <div class="item-title">Senior Software Engineer — KLA-Tencor</div>
+        <div class="item-meta">July 2021 – Present · San Francisco</div>
+        <div class="item-body">
+          Design and develop complex system-control software for advanced semiconductor
+          machines valued in the tens to hundreds of millions of dollars. The role spans
+          computer science, electrical and mechanical engineering, optics, laser
+          technology, and vacuum systems.
+        </div>
+        <ul><li>Highlight: <strong>EUV Source</strong></li></ul>
+      </div>
+      <div class="item">
+        <div class="item-title">Imaging Analyst — CGG</div>
+        <div class="item-meta">June 2020 – June 2021</div>
+        <div class="item-body">
+          Imaging analysis and extensive data preprocessing: data denoising, domain
+          migration, and modeling to generate detailed subsurface structures, supporting
+          clients in subsurface exploration and risk reduction.
+        </div>
+        <ul><li>Highlight: <strong>Wave Functions</strong></li></ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="item">
+        <div class="item-title">Ph.D. in Physics — Washington State University</div>
+        <div class="item-meta">Pullman, WA, USA · 2013 – 2020</div>
+        <div class="item-body">
+          <ul>
+            <li>Theory of Relativity</li>
+            <li>Quantum Physics</li>
+            <li>Theoretical Physics</li>
+            <li>Thermal Statistics</li>
+            <li>Electromagnetism</li>
+            <li>Quantum Computing</li>
+            <li>Non-linear Optics</li>
+          </ul>
+        </div>
+      </div>
+      <div class="item">
+        <div class="item-title">M.S. in Computer Science — Xiamen University</div>
+        <div class="item-meta">Xiamen, China · 2007 – 2010</div>
+        <div class="item-body">
+          <ul>
+            <li>Computer Vision</li>
+            <li>Advanced Algorithm</li>
+            <li>Graphics</li>
+            <li>Advanced Software Architecture</li>
+          </ul>
+        </div>
+      </div>
+      <div class="item">
+        <div class="item-title">B.S. in Software Engineering — Xiamen University</div>
+        <div class="item-meta">Xiamen, China · 2003 – 2007</div>
+        <div class="item-body">
+          <ul>
+            <li>Data Structure, C, Algorithm</li>
+            <li>Hardware &amp; Software Architecture</li>
+            <li>Network, Database, Operating System</li>
+            <li>Compiler Principle, UML, Java, Assembly</li>
+            <li>Security, Calculus, Linear Algebra</li>
+            <li>Group Theory, Probability &amp; Statistics</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Publications</h2>
+      <div class="item">
+        <div class="item-title">A Fast Eye Localization Algorithm Using Integral Image</div>
+        <div class="item-meta">Huang, Chunde; Lin, Kunhui; Long, Fei · 2009 Second International Symposium on Computational Intelligence and Design (ISCID), pp. 231–234 · DOI: 10.1109/ISCID.2009.64</div>
+      </div>
+      <div class="item">
+        <div class="item-title">Face Recognition by Zero-Ratio Based LGBP Features</div>
+        <div class="item-meta">Cheng, Xuefeng; Long, Fei; Huang, Chunde · 11th World Congress on Intelligent Control and Automation (WCICA), 2014, pp. 5605–5608 · DOI: 10.1109/WCICA.2014.7053674</div>
+      </div>
+      <div class="item">
+        <div class="item-title">A Fast HOG Descriptor Using Lookup Table and Integral Image</div>
+        <div class="item-meta">Huang, Chunde; Huang, Jiaxiang · arXiv:1703.06256 · 2017</div>
+      </div>
+      <div class="item">
+        <div class="item-title">Binarized Gerchberg-Saxton Algorithm for Hologram Generation Using a Digital Micromirror Device</div>
+        <div class="item-meta">Huang, Chunde · arXiv:1910.00658 (eess.IV) · 2020</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+      <div class="item">
+        <div class="item-title">getopt-for-windows</div>
+        <div class="item-meta"><a href="https://github.com/Chunde/getopt-for-windows" target="_blank">github.com/Chunde/getopt-for-windows</a></div>
+      </div>
+      <div class="item">
+        <div class="item-title">Image-Cropper-For-Computer-Vision</div>
+        <div class="item-meta"><a href="https://github.com/Chunde/Image-Cropper-For-Computer-Vision" target="_blank">github.com/Chunde/Image-Cropper-For-Computer-Vision</a></div>
+      </div>
+      <div class="item">
+        <div class="item-title">VirtualNES</div>
+        <div class="item-meta"><a href="https://github.com/Chunde/VirtualNES" target="_blank">github.com/Chunde/VirtualNES</a></div>
+      </div>
+      <div class="item">
+        <div class="item-title">transformer101</div>
+        <div class="item-meta"><a href="https://github.com/Chunde/transformer101" target="_blank">github.com/Chunde/transformer101</a></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Awards</h2>
+      <ul>
+        <li>Second Prize, National Olympiad in Physics in China (2007) — top 0.3% among ~100,000 contestants</li>
+        <li>First Prize, ACM International Collegiate Programming Contest, China region (2007)</li>
+        <li>Microsoft International Big Data Challenge (2013) — top 0.1% among 3,500 participants</li>
+        <li>Intel International CPU Optimization Challenge (2010) — top 2% among 120 participants</li>
+        <li>IBM International Game Optimization Challenge (2009) — top 3% among 300 participants</li>
+        <li>Samsung International Smartphone Optimization Challenge (2009) — top 2% among 500 participants</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <div class="grid">
+        <div>
+          <div class="item-title">Web &amp; Software</div>
+          <div class="item-body"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">C++</span><span class="tag">C#</span><span class="tag">Python</span><span class="tag">SQL</span></div>
+        </div>
+        <div>
+          <div class="item-title">Data Science</div>
+          <div class="item-body"><span class="tag">MATLAB</span><span class="tag">R</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">PyTorch</span><span class="tag">TensorFlow</span></div>
+        </div>
+        <div>
+          <div class="item-title">Visualization</div>
+          <div class="item-body"><span class="tag">Plotly</span><span class="tag">D3</span><span class="tag">Vega</span><span class="tag">Vega-Lite</span></div>
+        </div>
+        <div>
+          <div class="item-title">Machine Learning &amp; AI</div>
+          <div class="item-body"><span class="tag">Deep Learning</span><span class="tag">Reinforcement Learning</span><span class="tag">Optimization</span><span class="tag">Monte-Carlo</span></div>
+        </div>
+        <div>
+          <div class="item-title">Physics</div>
+          <div class="item-body"><span class="tag">Quantum</span><span class="tag">Optics</span><span class="tag">Electromagnetism</span><span class="tag">Relativity</span><span class="tag">Thermal Statistics</span><span class="tag">Quantum Computing</span></div>
+        </div>
+        <div>
+          <div class="item-title">Hardware</div>
+          <div class="item-body"><span class="tag">Verilog</span><span class="tag">VHDL</span><span class="tag">FPGA</span><span class="tag">Arduino</span></div>
+        </div>
+        <div>
+          <div class="item-title">Infrastructure</div>
+          <div class="item-body"><span class="tag">Git</span><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">AWS</span><span class="tag">GCP</span><span class="tag">Azure</span><span class="tag">Linux</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Certifications</h2>
+      <ul>
+        <li>Advanced Algorithm and Data Structure (Coursera, 2013)</li>
+        <li>Advanced Image Processing (Coursera, 2013)</li>
+        <li>Advanced High-Performance Computing (Coursera, 2013)</li>
+        <li>Advanced Parallel Programming (Coursera, 2013)</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Volunteering</h2>
+      <div class="item">
+        <div class="item-title">Tutoring — Xiamen University</div>
+        <div class="item-meta">2014 – 2015</div>
+        <div class="item-body">Assisted fellow students with complex algorithm and software-architecture problems.</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Languages &amp; Interests</h2>
+      <div class="grid">
+        <div>
+          <div class="item-title">Languages</div>
+          <div class="item-body"><ul><li>Chinese — native speaker</li><li>English — fluent</li></ul></div>
+        </div>
+        <div>
+          <div class="item-title">Interests</div>
+          <div class="item-body"><span class="tag">Physics</span><span class="tag">Swimming</span><span class="tag">Marathon</span><span class="tag">Hiking</span></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Never Give Up, Never Lose Hope</p>
+    </footer>
+
+  </div>
+</body>
+</html>
