@@ -224,12 +224,7 @@
     .links .sep { color: var(--line); margin: 0 6px; }
     ul { margin: 6px 0 0; padding-left: 20px; }
     li { font-size: 0.95rem; margin-bottom: 4px; }
-    /* ---------- tags / grids ---------- */
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
+    /* ---------- tags ---------- */
     .tag {
       display: inline-block;
       background: var(--accent-soft);
@@ -282,6 +277,9 @@
       font-size: 0.95rem;
       margin-top: 12px;
     }
+    .compact-skills p { margin: 0 0 5px; font-size: 0.93rem; line-height: 1.5; }
+    .compact-skills p:last-child { margin-bottom: 0; }
+    .compact-skills strong { color: var(--accent-dark); }
     /* ---------- collapsible details ---------- */
     details {
       margin-top: 6px;
@@ -304,11 +302,6 @@
     details[open] > summary::before { content: "\25BE  "; }
     details .detail-body { margin-top: 8px; font-size: 0.92rem; color: #374151; }
     details .detail-body p { margin: 0 0 8px; }
-    /* ---------- note list ---------- */
-    ul.notes { columns: 2; column-gap: 28px; padding-left: 18px; }
-    ul.notes li { break-inside: avoid; font-size: 0.9rem; margin-bottom: 3px; }
-    ul.notes a { color: var(--ink); text-decoration: none; }
-    ul.notes a:hover { color: var(--accent); text-decoration: underline; }
     /* ---------- footer ---------- */
     footer {
       text-align: center;
@@ -326,8 +319,6 @@
     @media (max-width: 640px) {
       .wrap { padding: 18px 16px 32px; }
       h1 { font-size: 1.9rem; }
-      .grid { grid-template-columns: 1fr; }
-      ul.notes { columns: 1; }
       .back-to-top { right: 14px; bottom: 16px; width: 40px; height: 40px; }
     }
     /* ---------- print ---------- */
@@ -571,133 +562,10 @@
 
     <section id="skills">
       <h2>Skills</h2>
-      <div class="grid">
-        <div>
-          <div class="item-title">AI for Biology</div>
-          <div class="item-body"><span class="tag">Protein Design</span><span class="tag">Protein Folding</span><span class="tag">Structure Prediction</span><span class="tag">Molecular Docking</span><span class="tag">Drug Discovery</span><span class="tag">Virtual Cell Models</span><span class="tag">Single-Cell Analysis</span><span class="tag">Flow Cytometry</span><span class="tag">Genomics</span><span class="tag">Bioinformatics</span></div>
-        </div>
-        <div>
-          <div class="item-title">Machine Learning &amp; Data</div>
-          <div class="item-body"><span class="tag">PyTorch</span><span class="tag">TensorFlow</span><span class="tag">NumPy</span><span class="tag">Pandas</span><span class="tag">MATLAB</span><span class="tag">R</span><span class="tag">Deep Learning</span><span class="tag">Reinforcement Learning</span><span class="tag">Computer Vision</span><span class="tag">LLM Agents</span><span class="tag">MCP</span><span class="tag">Optimization</span><span class="tag">Monte Carlo</span><span class="tag">Signal Analysis</span></div>
-        </div>
-        <div>
-          <div class="item-title">Software Engineering</div>
-          <div class="item-body"><span class="tag">Python</span><span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">Electron</span><span class="tag">Fastify</span><span class="tag">FastAPI</span><span class="tag">C++</span><span class="tag">C#</span><span class="tag">SQL</span><span class="tag">SQLite</span><span class="tag">JavaScript</span><span class="tag">HTML</span><span class="tag">CSS</span></div>
-        </div>
-        <div>
-          <div class="item-title">Scientific Computing &amp; Physics</div>
-          <div class="item-body"><span class="tag">Cold-Atom Experiments</span><span class="tag">Theoretical Quantum Simulation</span><span class="tag">Lasers</span><span class="tag">Optics</span><span class="tag">Spectroscopy</span><span class="tag">Quantum Computing</span><span class="tag">Electromagnetism</span><span class="tag">Relativity</span><span class="tag">Thermal Statistics</span></div>
-        </div>
-        <div>
-          <div class="item-title">Biological Engineering</div>
-          <div class="item-body"><span class="tag">Gene Editing</span><span class="tag">PCR</span><span class="tag">Organic Chemistry</span><span class="tag">AlphaFold</span></div>
-        </div>
-        <div>
-          <div class="item-title">Visualization</div>
-          <div class="item-body"><span class="tag">Plotly</span><span class="tag">3Dmol.js</span><span class="tag">Three.js</span><span class="tag">D3</span><span class="tag">Vega</span><span class="tag">Vega-Lite</span></div>
-        </div>
-        <div>
-          <div class="item-title">Robotics</div>
-          <div class="item-body"><span class="tag">Isaac Sim</span><span class="tag">ROS</span><span class="tag">Blender</span></div>
-        </div>
-        <div>
-          <div class="item-title">Hardware</div>
-          <div class="item-body"><span class="tag">Verilog</span><span class="tag">VHDL</span><span class="tag">FPGA</span><span class="tag">Arduino</span></div>
-        </div>
-        <div>
-          <div class="item-title">Infrastructure</div>
-          <div class="item-body"><span class="tag">Git</span><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">AWS</span><span class="tag">GCP</span><span class="tag">Azure</span><span class="tag">Linux</span><span class="tag">WSL</span><span class="tag">GPU</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="projects">
-      <h2>Selected Projects</h2>
-      <p>
-        Beyond AI for biology, my engineering and research portfolio spans computer vision,
-        reinforcement learning, quantum simulation, optics, and scientific software.
-      </p>
-      <h3>Computer Vision &amp; Machine Learning</h3>
-      <div class="item">
-        <div class="item-title">Model-Based Deep Learning for Reinforcement Learning</div>
-        <div class="item-meta">Deep Q-Learning research</div>
-        <div class="item-body">Studied Deep Q-Learning and proposed a model-based approach that learns a probabilistic transition model with a convolutional network, reducing the amount of real-world data required through planning. Replicated DeepMind&rsquo;s Atari results on Breakout and trained agents on Pac-Man and Atlantis.</div>
-        <div class="links">
-          <a href="https://youtu.be/r3pb-ZDEKVg" target="_blank" rel="noopener">Pac-Man agent</a><span class="sep">|</span>
-          <a href="https://youtu.be/8GKjSAr-lwI" target="_blank" rel="noopener">Atlantis agent</a>
-        </div>
-      </div>
-      <div class="item">
-        <div class="item-title">Facial Expression Analysis Based on LBP Features</div>
-        <div class="item-meta">M.S. project &middot; Xiamen University</div>
-        <div class="item-body">Researched local binary patterns (LBP) for facial-expression classification, including micro-expressions. Implemented feature extraction and linear SVM training from scratch in C++, integrated with a C# GUI, and found a simple method to reduce data dimensions without compromising accuracy.</div>
-        <div class="links"><a href="https://youtu.be/X-5eZulzswo" target="_blank" rel="noopener">Demo video</a></div>
-      </div>
-      <div class="item">
-        <div class="item-title">Face Recognition Based on Gabor Feature</div>
-        <div class="item-meta">First major computer-vision project</div>
-        <div class="item-body">Independently designed and implemented the algorithms, including FFT and AdaBoost, with a real-time GUI. The project earned second prize in a national academic contest (Challenge Cup).</div>
-      </div>
-      <div class="item">
-        <div class="item-title">A Fast Implementation of HOG for Object Detection</div>
-        <div class="item-meta">Real-time histogram-of-oriented-gradients implementation</div>
-        <div class="item-body">Optimized HOG computation with a lookup table and integral-image technique for a substantial speedup without compromising accuracy, making it suitable for real-time object detection.</div>
-        <div class="links"><a href="https://youtu.be/xMS9eZ2HjLA" target="_blank" rel="noopener">Demo video</a></div>
-      </div>
-      <div class="item">
-        <div class="item-title">Face Localization Using Active Shape Model</div>
-        <div class="item-meta">Undergraduate thesis</div>
-        <div class="item-body">Implemented Active Shape Models for face localization, including LBP-enhanced variants for robustness to illumination, and compared them with Active Appearance Models.</div>
-      </div>
-      <div class="item">
-        <div class="item-title">An Implementation of the ViBe Background Model</div>
-        <div class="item-meta">Foreground detection &amp; tracking</div>
-        <div class="item-body">Implemented the ViBe background model, processing each frame in roughly 10 ms and performing well for foreground object detection and tracking (evaluated on bird-tracking video).</div>
-        <div class="links"><a href="https://youtu.be/lQUcZwmnGnI" target="_blank" rel="noopener">Test video</a></div>
-      </div>
-      <div class="item">
-        <div class="item-title">BP Neural Network for Speech Recognition</div>
-        <div class="item-meta">Junior-year capstone project</div>
-        <div class="item-body">Implemented FFT and backpropagation from scratch to build a speech-recognition network, with three BP variants (standard, linear-activation, and annealing to avoid local minima) and a GUI for visualizing training data.</div>
-      </div>
-
-      <h3>Physics &amp; Quantum</h3>
-      <div class="item">
-        <div class="item-title">The Structure of Polarized Vortices in the Unitary Fermi Gas</div>
-        <div class="item-meta">Ph.D. thesis &middot; Washington State University</div>
-        <div class="item-body">Simulated the microscopic structure of polarized vortices in the unitary Fermi gas using the asymmetric superfluid local density approximation (ASLDA) density functional, exploring how vortices interact and evolve and how energy transfers between paired and unpaired particles.</div>
-      </div>
-      <div class="item">
-        <div class="item-title">Lithium Spectroscopy</div>
-        <div class="item-meta">Optical system for a lithium BEC experiment</div>
-        <div class="item-body">Developed the optical system for a lithium Bose&ndash;Einstein condensate experiment, focusing on laser cooling, repumping, imaging, and a push beam for creating a 2D Mott insulator. Built a saturated-absorption spectroscope to identify the transition line at 671 nm and designed a grating-tuned external-cavity diode laser system, resolving mode-hopping and stability issues.</div>
-        <div class="links"><a href="https://youtu.be/bV-Zy4wl7E8" target="_blank" rel="noopener">Demo video</a></div>
-      </div>
-      <div class="item">
-        <div class="item-title">Optical Dipole Potentials Using a Digital Micromirror Device</div>
-        <div class="item-meta">Laser wavefront control for ultracold atoms</div>
-        <div class="item-body">Used a digital micromirror device (DMD) as a spatial light modulator to generate arbitrary optical dipole potentials with controllable intensity and phase. Built the in-house control software for pattern design and simulation, and implemented phase-front correction, intensity modulation for uniform beams, and binary hologram generation.</div>
-        <div class="links">
-          <a href="https://youtu.be/wVVnHCZW3aU" target="_blank" rel="noopener">Real-time phase-map correction demo</a><span class="sep">|</span>
-          <a href="https://youtu.be/mnNFzinXEgw" target="_blank" rel="noopener">Phase-distortion map retrieval</a>
-        </div>
-      </div>
-      <div class="item">
-        <div class="item-title">Atom Chip D-Kick Simulation</div>
-        <div class="item-meta">NASA Cold Atom Laboratory (ISS microgravity)</div>
-        <div class="item-body">Simulated delta-kick cooling for NASA&rsquo;s Cold Atom Laboratory aboard the International Space Station, identifying optimal microchip current configurations to maximize cooling efficiency in microgravity.</div>
-        <div class="links"><a href="https://youtu.be/sg9vuqvpKRQ" target="_blank" rel="noopener">Demo video</a></div>
-      </div>
-
-      <h3>Software &amp; Mathematics</h3>
-      <div class="item">
-        <div class="item-title">Proof of the Relation Between Colliding Blocks and &pi;</div>
-        <div class="item-meta">Python simulation &middot; personal research</div>
-        <div class="item-body">Explored the classic block-collision system that outputs digits of &pi; through simulation and mathematics &mdash; for example, a mass ratio of 10<sup>8</sup> yields 31415 collisions.</div>
-        <div class="links">
-          <a href="https://github.com/Chunde/CollidingBlockPI" target="_blank" rel="noopener">CollidingBlockPI on GitHub</a><span class="sep">|</span>
-          <a href="https://youtu.be/FqE8Ok9khmc" target="_blank" rel="noopener">Demo video</a>
-        </div>
+      <div class="compact-skills">
+        <p><strong>AI for Biology:</strong> Protein design &amp; folding &middot; AlphaFold 3 / structure prediction &middot; Molecular docking &middot; Drug discovery &middot; Virtual-cell &amp; single-cell analysis &middot; Genomics &middot; Bioinformatics</p>
+        <p><strong>Software &amp; ML:</strong> Python, TypeScript, React/Electron, Fastify/FastAPI, C++/C#, SQL/SQLite &middot; PyTorch, TensorFlow, NumPy, Pandas, deep learning, reinforcement learning, computer vision, LLM agents (MCP) &middot; Git, Docker, Linux/WSL, GPU</p>
+        <p><strong>Scientific Computing:</strong> Quantum simulation, cold-atom experiments, optics &amp; spectroscopy, quantum computing &middot; 3Dmol.js, Three.js, Plotly &middot; ROS/Isaac Sim, Verilog/VHDL/FPGA</p>
       </div>
     </section>
 
@@ -759,30 +627,6 @@
       </div>
     </section>
 
-    <section id="opensource">
-      <h2>Open Source</h2>
-      <div class="item">
-        <div class="item-title">getopt-for-windows</div>
-        <div class="item-body">getopt.h and getopt.c extracted from glibc, making the familiar POSIX getopt API easy to use for Windows users. C &middot; 83 stars.</div>
-        <div class="links"><a href="https://github.com/Chunde/getopt-for-windows" target="_blank" rel="noopener">github.com/Chunde/getopt-for-windows</a></div>
-      </div>
-      <div class="item">
-        <div class="item-title">Image-Cropper-For-Computer-Vision</div>
-        <div class="item-body">An image-cropper application for collecting computer-vision training data, developed with C#/C++/assembly and a fast, responsive Windows UI. 8 stars.</div>
-        <div class="links"><a href="https://github.com/Chunde/Image-Cropper-For-Computer-Vision" target="_blank" rel="noopener">github.com/Chunde/Image-Cropper-For-Computer-Vision</a></div>
-      </div>
-      <div class="item">
-        <div class="item-title">VirtualNES</div>
-        <div class="item-body">An NES emulator project written in C++, kept as an ongoing learning project. 7 stars.</div>
-        <div class="links"><a href="https://github.com/Chunde/VirtualNES" target="_blank" rel="noopener">github.com/Chunde/VirtualNES</a></div>
-      </div>
-      <div class="item">
-        <div class="item-title">transformer101</div>
-        <div class="item-body">Implementing the Transformer model from scratch in Python for learning and experimentation.</div>
-        <div class="links"><a href="https://github.com/Chunde/transformer101" target="_blank" rel="noopener">github.com/Chunde/transformer101</a></div>
-      </div>
-    </section>
-
     <section id="teaching">
       <h2>Teaching</h2>
       <div class="item">
@@ -829,115 +673,6 @@
             <p>Ultra-cold atoms trapped in arbitrarily shaped miniaturized potentials have interesting applications in many-body physics, quantum information, and more. Here we use a digital micromirror device (DMD) as a spatial light modulator to generate arbitrary dipole potentials with controllable intensity. DMDs are fast, flexible, and economical. The DMD is controlled by an in-house software system for pattern design and simulation, implementing algorithms for intensity modulation of uniform beams, automatic light-profile compensation for non-uniform beams, and optical setup assistance.</p>
           </div>
         </details>
-      </div>
-    </section>
-
-    <section id="awards">
-      <h2>Awards</h2>
-      <ul>
-        <li>Microsoft International Big Data Challenge (2013) &mdash; top 0.1% among 3,500 participants</li>
-        <li>Intel International CPU Optimization Challenge (2010) &mdash; top 2% among 120 participants</li>
-        <li>Second Prize, National Academic Contest of Challenge Cup for the 2010 Shanghai World Exposition (2009) &mdash; facial recognition system in C++/C# with optimized Intel assembly, real-time processing; Ministry of Education of the People&rsquo;s Republic of China</li>
-        <li>IBM International Game Optimization Challenge (2009) &mdash; top 3% among 300 participants</li>
-        <li>Samsung International Smartphone Optimization Challenge (2009) &mdash; top 2% among 500 participants</li>
-        <li>Second Prize, National Olympiad in Physics in China (2007) &mdash; top 0.3% among ~100,000 contestants</li>
-        <li>First Prize, ACM International Collegiate Programming Contest, China region (2007)</li>
-      </ul>
-    </section>
-
-    <section id="certifications">
-      <h2>Certifications</h2>
-      <ul>
-        <li>Advanced Algorithm and Data Structure (Coursera, 2013)</li>
-        <li>Advanced Image Processing (Coursera, 2013)</li>
-        <li>Advanced High-Performance Computing (Coursera, 2013)</li>
-        <li>Advanced Parallel Programming (Coursera, 2013)</li>
-      </ul>
-    </section>
-
-    <section id="writing">
-      <h2>Technical Writing &amp; Notes</h2>
-      <p>
-        I keep an extensive technical notebook covering <strong>AI for biology, computational
-        biochemistry, and biological engineering</strong>, alongside quantum physics, machine
-        learning, and software engineering &mdash;
-        <a href="https://www.mpi.ai/blog/" target="_blank" rel="noopener">browse the full blog</a>.
-      </p>
-      <details>
-        <summary>Browse 48 technical notes</summary>
-        <div class="detail-body">
-          <h3>2026</h3>
-          <ul class="notes">
-            <li><a href="/blog/2026/Noisy-Student-Self-Distillation/">Noisy Student Self-Distillation</a></li>
-          </ul>
-          <h3>2025</h3>
-          <ul class="notes">
-            <li><a href="/blog/2025/Aging-Proteomics-Study/">Comprehensive Human Proteome Aging Study</a></li>
-            <li><a href="/blog/2025/Amino-Acids-Encoded-by-DNA/">DNA-Encoded Amino Acids</a></li>
-            <li><a href="/blog/2025/Cavitron-Ultrasonic-Surgical-Aspirator/">Cavitron Ultrasonic Surgical Aspirator</a></li>
-            <li><a href="/blog/2025/Church-Turing-Thesis-Explained-with-Examples/">Church-Turing Thesis Simplified</a></li>
-            <li><a href="/blog/2025/CRISPR-based-Epigenome-Engineering/">CRISPR Epigenome Editing</a></li>
-            <li><a href="/blog/2025/Delayed-Variable-Expansion-in-Windows-Batch-Scripts/">Delayed Variable Expansion</a></li>
-            <li><a href="/blog/2025/DNA-Histone-Modifications/">DNA Histone Modifications</a></li>
-            <li><a href="/blog/2025/Docker-Image-and-Container-Commands/">Docker Command Cheatsheet</a></li>
-            <li><a href="/blog/2025/Dual-Comb-Spectroscopy/">Dual Comb Spectroscopy</a></li>
-            <li><a href="/blog/2025/FastAPI-Overview/">FastAPI</a></li>
-            <li><a href="/blog/2025/Fourier-Transform-Infrared-(FTIR)-Spectroscopy/">FTIR Spectroscopy</a></li>
-            <li><a href="/blog/2025/Gapped-1D-Systems-and-Area-Law/">Gapped 1D Systems and Area Law</a></li>
-            <li><a href="/blog/2025/Gapped-1D-Systems-and-Low-Entanglement-States/">Gapped 1D Systems</a></li>
-            <li><a href="/blog/2025/Hong-Ou-Mandel-Effect-Phase-Shift-Proof/">HOM Effect Phase Shift and Unitarity</a></li>
-            <li><a href="/blog/2025/IR-UV-Error/">Check IR and UV Errors in Numerical Simulations for Physics</a></li>
-            <li><a href="/blog/2025/Isaac-With-ROS2/">Using Isaac Sim with ROS2</a></li>
-            <li><a href="/blog/2025/Kapitza-Dirac-Scattering/">Kapitza-Dirac Scattering</a></li>
-            <li><a href="/blog/2025/Lacrymaria-Olor/">LacryMmaria Olor</a></li>
-            <li><a href="/blog/2025/LOQC-State-Generation/">LOQC State Generation</a></li>
-            <li><a href="/blog/2025/MCP-(Model-Context-Protocol)-and-Tool-Usage-in-AI/">MCP and Tool Usage in AI</a></li>
-            <li><a href="/blog/2025/Mitochondrial-Transplantation-Mechanism/">Mitochondrial Transplantation</a></li>
-            <li><a href="/blog/2025/Molecular-Docking-Explanation/">Molecular Docking</a></li>
-            <li><a href="/blog/2025/MySQL-Common-Commands/">MySQL Management Commands</a></li>
-            <li><a href="/blog/2025/PBS-Solution-Guide/">PBS Solution in Biology</a></li>
-            <li><a href="/blog/2025/Pendellösung-Effect-in-Diffraction/">Pendellösung Effect</a></li>
-            <li><a href="/blog/2025/PPO-VS-DQN/">Proximal Policy Optimization VS Q-learning</a></li>
-            <li><a href="/blog/2025/Rejection-Sampling-in-LLM-Training/">Rejection Sampling</a></li>
-            <li><a href="/blog/2025/Richard's-Transformation-and-Kuroda-Identities/">Richard's Transformation and Kuroda Identity</a></li>
-            <li><a href="/blog/2025/Saltatory-Conduction-in-Myelin/">Saltatory Conduction</a></li>
-            <li><a href="/blog/2025/Scaffolding-in-Protein-Design/">Scaffolding in Protein Design</a></li>
-            <li><a href="/blog/2025/Sodium-Fluorescein-Guided-Microscopy/">Sodium Fluorescein Guided Microscopy</a></li>
-            <li><a href="/blog/2025/Solar-System-Planets-Summary/">Solar System Planets Data</a></li>
-            <li><a href="/blog/2025/SSH-Model/">Su-Schrieffer-Heeger (SSH) model</a></li>
-            <li><a href="/blog/2025/Ubiquitin-Detailed-Explanation/">Ubiquitin Overview</a></li>
-            <li><a href="/blog/2025/Ubiquitin-Proteasome-System-Overview/">Ubiquitin-Proteasome System</a></li>
-            <li><a href="/blog/2025/WAMP-vs-XAMPP-for-WordPress-Development/">WAMP vs XAMPP Comparison</a></li>
-            <li><a href="/blog/2025/WordPress-Docker-Setup-on-Ubuntu/">WordPress Docker Setup</a></li>
-            <li><a href="/blog/2025/x86-Assembly-Code-Analysis-for-Interrupt-Vector-Tampering-Detection/">x86 Assembly Interrupt Vector Check</a></li>
-          </ul>
-          <h3>2024</h3>
-          <ul class="notes">
-            <li><a href="/blog/2024/Bioengineering-deadline/">Bioengineering PhD Program Deadline</a></li>
-            <li><a href="/blog/2024/diff-IGV-IVF/">Difference Between IVG and IVF</a></li>
-            <li><a href="/blog/2024/Learning-Bioengineering/">Core Courses of BioEngineer</a></li>
-            <li><a href="/blog/2024/Measure-Quantum-Flip-Error/">Measure Quantum Phase Flip Errors</a></li>
-            <li><a href="/blog/2024/Oncolytic_Virus/">How Oncolytic Viruses Work</a></li>
-            <li><a href="/blog/2024/Ponderomotive-force/">Ponderomotive Force</a></li>
-            <li><a href="/blog/2024/professor-list/">List of Researchers for Biological Engineering</a></li>
-            <li><a href="/blog/2024/Quantum-annealers/">Quantum Annealers</a></li>
-            <li><a href="/blog/2024/Quantum-Purification-Explanation/">Quantum Purification</a></li>
-          </ul>
-        </div>
-      </details>
-    </section>
-
-    <section id="languages-interests">
-      <h2>Languages &amp; Interests</h2>
-      <div class="grid">
-        <div>
-          <div class="item-title">Languages</div>
-          <div class="item-body"><ul><li>Chinese &mdash; native speaker</li><li>English &mdash; fluent</li></ul></div>
-        </div>
-        <div>
-          <div class="item-title">Interests</div>
-          <div class="item-body"><span class="tag">Physics</span><span class="tag">Swimming</span><span class="tag">Marathon</span><span class="tag">Hiking</span></div>
-        </div>
       </div>
     </section>
 
