@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chunde Huang — Software Engineer &amp; Physicist</title>
-  <meta name="description" content="Chunde Huang — Software Engineer & Physicist. Ph.D. in physics, 10+ years in C++/C#/Python, with experience in quantum computing, cold-atom physics, machine learning, and software engineering." />
+  <title>Chunde Huang — Software Engineer &amp; AI for Biology</title>
+  <meta name="description" content="Chunde Huang — software engineer and physicist focused on AI for biology. Ph.D. in physics, 10+ years in C++/C#/Python, creator of Virtual Bio Lab, an AI-powered biomedicine research platform." />
   <style>
     :root {
       --ink: #1f2937;
@@ -248,6 +248,40 @@
       font-weight: 500;
     }
     .tags { margin-top: 4px; }
+    /* ---------- featured project ---------- */
+    .feature {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin: 10px 0 18px;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+    }
+    .feature .item-title { font-size: 1.1rem; }
+    .feature ul { margin-top: 6px; }
+    .project-figure { margin: 14px 0 12px; }
+    .project-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+    }
+    .project-figure figcaption {
+      margin-top: 6px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .open-to {
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 6px 6px 0;
+      padding: 8px 12px;
+      font-size: 0.95rem;
+      margin-top: 12px;
+    }
     /* ---------- collapsible details ---------- */
     details {
       margin-top: 6px;
@@ -319,8 +353,8 @@
   <div class="wrap">
     <header>
       <h1>Chunde Huang</h1>
-      <p class="subtitle">Software Engineer &amp; Physicist</p>
-      <p class="subtitle-small">Ph.D. in Physics · 10+ years building C++/C#/Python systems</p>
+      <p class="subtitle">Software Engineer &middot; AI for Biology</p>
+      <p class="subtitle-small">Ph.D. in Physics &middot; Building computational platforms for protein design, drug discovery, and virtual-cell biology</p>
       <p class="contact">
         <a href="mailto:xmuhcd@msn.com">xmuhcd@msn.com</a>
         <a href="https://www.linkedin.com/in/chunde/" target="_blank" rel="noopener">LinkedIn</a>
@@ -334,31 +368,32 @@
     <section id="summary">
       <h2>Summary</h2>
       <p>
-        Seasoned software engineer with over ten years of experience in C++/C#/Python. In 2013
-        I moved from industry into academia to pursue a Ph.D. in physics, expanding my expertise
-        into quantum computing, cold-atom experiments, and the quantum simulation of superfluidity.
-        My interdisciplinary background positions me to tackle challenging work in quantum
-        computing, artificial intelligence, robotics, and biological engineering.
+        Software engineer and physicist with 10+ years of experience in C++/C#/Python, now focused on
+        <strong>AI for biology and biotechnology</strong>. I build end-to-end computational platforms
+        that bring machine-learning models and simulation tools into life-science workflows &mdash;
+        protein design and inverse folding, structure prediction, molecular docking, DNA design,
+        virtual-cell perturbation modeling, and single-cell analysis.
       </p>
       <p>
-        I hold a Ph.D. in Physics with a specialization in experimental research on fundamental
-        quantum gases. My research centers on the fundamental principles of superfluidity and
-        superconductivity across various temperatures. Through rigorous research I have developed
-        expertise in conducting advanced quantum experiments &mdash; building and operating
-        circuitry, lasers, and optical spectrometers, and performing hyperfine spectroscopy to
-        trap, cool, manipulate, and probe atomic quantum states &mdash; alongside theoretical
-        simulation of quantum many-body systems.
+        I am the creator of <strong>Virtual Bio Lab</strong>, an AI-powered biomedicine research platform
+        that orchestrates 20+ life-science AI services behind one desktop workbench, with an LLM
+        assistant, visual pipelines, closed-loop campaigns, and interactive 3D protein visualization.
+        My Ph.D. in physics trained me in scientific computing and quantum many-body simulation; I now
+        apply that foundation to biological engineering, protein engineering, and AI-driven drug discovery.
       </p>
       <div class="tags">
-        <span class="tag">Quantum Computing</span>
-        <span class="tag">Cold-Atom Physics</span>
-        <span class="tag">Superfluidity</span>
-        <span class="tag">Computer Vision</span>
+        <span class="tag">Protein Design</span>
+        <span class="tag">Protein Folding</span>
+        <span class="tag">Molecular Docking</span>
+        <span class="tag">Drug Discovery</span>
+        <span class="tag">Virtual Cell Models</span>
+        <span class="tag">Single-Cell Analysis</span>
+        <span class="tag">Genomics</span>
         <span class="tag">Machine Learning</span>
-        <span class="tag">Reinforcement Learning</span>
-        <span class="tag">Robotics</span>
-        <span class="tag">Biological Engineering</span>
+        <span class="tag">LLM Agents</span>
+        <span class="tag">Scientific Software</span>
       </div>
+      <p class="open-to"><strong>Open to:</strong> AI/ML engineering for biotechnology &middot; computational biology software &middot; bioinformatics &middot; drug-discovery and protein-engineering platforms.</p>
       <details>
         <summary>Personal statement: The Endless Quest for the Unknown</summary>
         <div class="detail-body">
@@ -377,8 +412,92 @@
       </details>
     </section>
 
+    <section id="ai-biology">
+      <h2>AI &times; Biology</h2>
+      <p>
+        I work at the intersection of artificial intelligence, computational biology, and scientific
+        software. I am especially interested in how modern machine-learning models &mdash; for protein
+        structure prediction, generative protein design, molecular docking, and virtual-cell
+        modeling &mdash; can be composed into reliable, end-to-end research workflows that biologists
+        can actually use.
+      </p>
+      <p>
+        My interest in biology grew out of my physics training: I am fascinated by how cells use
+        protein molecular machines to maintain electrochemical gradients, how DNA encodes a
+        computational language, and how tools such as AlphaFold are turning molecular biology into
+        an engineering discipline. I have built on that curiosity through systematic self-study
+        &mdash; molecular docking, CRISPR epigenome editing, protein design, the
+        ubiquitin&ndash;proteasome system, single-cell analysis &mdash; and by turning what I learn
+        into working software.
+      </p>
+
+      <h3>Featured project &mdash; Virtual Bio Lab</h3>
+      <div class="feature">
+        <div class="item-title">Virtual Bio Lab &mdash; AI-powered biomedicine research platform</div>
+        <div class="item-meta">Personal project &middot; ongoing &middot; Electron, React, TypeScript, Fastify, Python, SQLite, Docker/NIM, MCP</div>
+        <figure class="project-figure">
+          <img src="assets/img/virtual-bio-lab-foldscape.webp" alt="FoldScape AlphaFold 3 workspace in Virtual Bio Lab, showing a 3D protein structure, job queue, and pLDDT and PTM confidence panels" loading="lazy" />
+          <figcaption><strong>FoldScape</strong>, part of Virtual Bio Lab: an AlphaFold 3 workspace with a live job queue, 3D structure viewer, pLDDT/PTM quality metrics, and per-residue confidence plots.</figcaption>
+        </figure>
+        <div class="item-body">
+          <p>
+            I designed and built a desktop <em>virtual bench</em> that unifies life-science AI
+            services, jobs, data, and analysis in one workspace. Started from NVIDIA&rsquo;s
+            open-source BioNeMo Agent Toolkit and evolved into a full research platform, it covers
+            the design &rarr; validate &rarr; analyze loop:
+          </p>
+          <ul>
+            <li><strong>Protein design and structure prediction</strong> &mdash; ProteinMPNN inverse folding, AlphaFold 3, RFdiffusion, BindCraft2, Boltz-2, ESMFold2, OpenFold2, MSA-Search; RMSD ranking, pLDDT/PAE analysis, and parameter sweeps.</li>
+            <li><strong>Molecular discovery and genomics</strong> &mdash; DiffDock molecular docking, GenMol and MolMIM small-molecule generation and optimization, Evo 2 DNA design, codon optimization, OpenDDE, OpenFE, and TMol.</li>
+            <li><strong>Virtual cell and single-cell analysis</strong> &mdash; State perturbation-response prediction, a Cell-Eval scoring harness, flow-cytometry (FCS) import with interactive gating, embeddings and k-means metacells, plus MONAI Physio, CellGemma, and MedGemma workspaces.</li>
+            <li><strong>AI orchestration</strong> &mdash; LLM-guided closed-loop campaigns (strategize &rarr; execute &rarr; validate &rarr; evaluate) with SQLite persistence, Pareto/lineage tracking, a visual pipeline builder, and a chat assistant with MCP tools.</li>
+            <li><strong>Interactive 3D visualization</strong> &mdash; a 3Dmol.js validation viewer with Kabsch RMSD overlays, plus FoldScape, a from-scratch Three.js protein-folding explorer that computes radius of gyration, RMSD, hydrogen bonds, salt bridges, SASA, contact formation, and an energy funnel live from coordinates.</li>
+          </ul>
+          <p>
+            The platform spans 20+ registered AI services and 25+ interactive workspaces,
+            orchestrated across local processes, Docker NIM containers, GPU workloads via WSL, and
+            remote APIs. I built the service registry, orchestration engine, database layer,
+            visualization, and UI, including test-covered service adapters such as a 38-test
+            BindCraft2 adapter.
+          </p>
+          <p>
+            My goal is to make state-of-the-art life-science models accessible through a coherent
+            workbench &mdash; from designing a protein, to validating its fold, to screening
+            molecules and modeling cellular responses.
+          </p>
+        </div>
+        <div class="tags">
+          <span class="tag">Electron</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Fastify</span><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">SQLite</span><span class="tag">PyTorch</span><span class="tag">AlphaFold 3</span><span class="tag">MCP</span><span class="tag">Docker</span><span class="tag">LLM Agents</span>
+        </div>
+        <p class="item-meta">Private repository (bionemo-agent-toolkit) &mdash; walkthrough and demo available on request. <a href="mailto:xmuhcd@msn.com?subject=Virtual%20Bio%20Lab%20walkthrough">Request a demo</a>.</p>
+      </div>
+
+      <h3>Self-directed biology &amp; AI study</h3>
+      <p>
+        I document my biology and AI learning in a public technical notebook. Representative notes:
+      </p>
+      <ul>
+        <li><a href="/blog/2026/Noisy-Student-Self-Distillation/">Noisy Student Self-Distillation</a> &mdash; self-training in the context of AlphaFold</li>
+        <li><a href="/blog/2025/Molecular-Docking-Explanation/">Molecular Docking</a> &mdash; ligand&ndash;protein binding and virtual screening</li>
+        <li><a href="/blog/2025/Scaffolding-in-Protein-Design/">Scaffolding in Protein Design</a></li>
+        <li><a href="/blog/2025/CRISPR-based-Epigenome-Engineering/">CRISPR Epigenome Editing</a></li>
+        <li><a href="/blog/2025/DNA-Histone-Modifications/">DNA Histone Modifications</a></li>
+        <li><a href="/blog/2025/Ubiquitin-Proteasome-System-Overview/">Ubiquitin&ndash;Proteasome System</a></li>
+        <li><a href="/blog/2025/Mitochondrial-Transplantation-Mechanism/">Mitochondrial Transplantation</a></li>
+        <li><a href="/blog/2025/Aging-Proteomics-Study/">Comprehensive Human Proteome Aging Study</a></li>
+        <li><a href="/blog/2024/Oncolytic_Virus/">How Oncolytic Viruses Work</a></li>
+        <li><a href="/blog/2024/Learning-Bioengineering/">Core Courses of BioEngineer</a> &mdash; my self-study curriculum</li>
+      </ul>
+    </section>
+
     <section id="experience">
       <h2>Experience</h2>
+      <p>
+        My engineering career has focused on scientific software and data-intensive analysis &mdash;
+        building control systems for advanced instruments and turning large imaging datasets into
+        interpretable structure. That background transfers directly to computational biology, where
+        reliable software, simulation, and data pipelines are essential.
+      </p>
       <div class="item">
         <div class="item-title">Senior Software Engineer &mdash; KLA-Tencor (KLA)</div>
         <div class="item-meta">July 2021 &ndash; Present &middot; San Francisco, California</div>
@@ -450,6 +569,138 @@
       </div>
     </section>
 
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="grid">
+        <div>
+          <div class="item-title">AI for Biology</div>
+          <div class="item-body"><span class="tag">Protein Design</span><span class="tag">Protein Folding</span><span class="tag">Structure Prediction</span><span class="tag">Molecular Docking</span><span class="tag">Drug Discovery</span><span class="tag">Virtual Cell Models</span><span class="tag">Single-Cell Analysis</span><span class="tag">Flow Cytometry</span><span class="tag">Genomics</span><span class="tag">Bioinformatics</span></div>
+        </div>
+        <div>
+          <div class="item-title">Machine Learning &amp; Data</div>
+          <div class="item-body"><span class="tag">PyTorch</span><span class="tag">TensorFlow</span><span class="tag">NumPy</span><span class="tag">Pandas</span><span class="tag">MATLAB</span><span class="tag">R</span><span class="tag">Deep Learning</span><span class="tag">Reinforcement Learning</span><span class="tag">Computer Vision</span><span class="tag">LLM Agents</span><span class="tag">MCP</span><span class="tag">Optimization</span><span class="tag">Monte Carlo</span><span class="tag">Signal Analysis</span></div>
+        </div>
+        <div>
+          <div class="item-title">Software Engineering</div>
+          <div class="item-body"><span class="tag">Python</span><span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">Electron</span><span class="tag">Fastify</span><span class="tag">FastAPI</span><span class="tag">C++</span><span class="tag">C#</span><span class="tag">SQL</span><span class="tag">SQLite</span><span class="tag">JavaScript</span><span class="tag">HTML</span><span class="tag">CSS</span></div>
+        </div>
+        <div>
+          <div class="item-title">Scientific Computing &amp; Physics</div>
+          <div class="item-body"><span class="tag">Cold-Atom Experiments</span><span class="tag">Theoretical Quantum Simulation</span><span class="tag">Lasers</span><span class="tag">Optics</span><span class="tag">Spectroscopy</span><span class="tag">Quantum Computing</span><span class="tag">Electromagnetism</span><span class="tag">Relativity</span><span class="tag">Thermal Statistics</span></div>
+        </div>
+        <div>
+          <div class="item-title">Biological Engineering</div>
+          <div class="item-body"><span class="tag">Gene Editing</span><span class="tag">PCR</span><span class="tag">Organic Chemistry</span><span class="tag">AlphaFold</span></div>
+        </div>
+        <div>
+          <div class="item-title">Visualization</div>
+          <div class="item-body"><span class="tag">Plotly</span><span class="tag">3Dmol.js</span><span class="tag">Three.js</span><span class="tag">D3</span><span class="tag">Vega</span><span class="tag">Vega-Lite</span></div>
+        </div>
+        <div>
+          <div class="item-title">Robotics</div>
+          <div class="item-body"><span class="tag">Isaac Sim</span><span class="tag">ROS</span><span class="tag">Blender</span></div>
+        </div>
+        <div>
+          <div class="item-title">Hardware</div>
+          <div class="item-body"><span class="tag">Verilog</span><span class="tag">VHDL</span><span class="tag">FPGA</span><span class="tag">Arduino</span></div>
+        </div>
+        <div>
+          <div class="item-title">Infrastructure</div>
+          <div class="item-body"><span class="tag">Git</span><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">AWS</span><span class="tag">GCP</span><span class="tag">Azure</span><span class="tag">Linux</span><span class="tag">WSL</span><span class="tag">GPU</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Selected Projects</h2>
+      <p>
+        Beyond AI for biology, my engineering and research portfolio spans computer vision,
+        reinforcement learning, quantum simulation, optics, and scientific software.
+      </p>
+      <h3>Computer Vision &amp; Machine Learning</h3>
+      <div class="item">
+        <div class="item-title">Model-Based Deep Learning for Reinforcement Learning</div>
+        <div class="item-meta">Deep Q-Learning research</div>
+        <div class="item-body">Studied Deep Q-Learning and proposed a model-based approach that learns a probabilistic transition model with a convolutional network, reducing the amount of real-world data required through planning. Replicated DeepMind&rsquo;s Atari results on Breakout and trained agents on Pac-Man and Atlantis.</div>
+        <div class="links">
+          <a href="https://youtu.be/r3pb-ZDEKVg" target="_blank" rel="noopener">Pac-Man agent</a><span class="sep">|</span>
+          <a href="https://youtu.be/8GKjSAr-lwI" target="_blank" rel="noopener">Atlantis agent</a>
+        </div>
+      </div>
+      <div class="item">
+        <div class="item-title">Facial Expression Analysis Based on LBP Features</div>
+        <div class="item-meta">M.S. project &middot; Xiamen University</div>
+        <div class="item-body">Researched local binary patterns (LBP) for facial-expression classification, including micro-expressions. Implemented feature extraction and linear SVM training from scratch in C++, integrated with a C# GUI, and found a simple method to reduce data dimensions without compromising accuracy.</div>
+        <div class="links"><a href="https://youtu.be/X-5eZulzswo" target="_blank" rel="noopener">Demo video</a></div>
+      </div>
+      <div class="item">
+        <div class="item-title">Face Recognition Based on Gabor Feature</div>
+        <div class="item-meta">First major computer-vision project</div>
+        <div class="item-body">Independently designed and implemented the algorithms, including FFT and AdaBoost, with a real-time GUI. The project earned second prize in a national academic contest (Challenge Cup).</div>
+      </div>
+      <div class="item">
+        <div class="item-title">A Fast Implementation of HOG for Object Detection</div>
+        <div class="item-meta">Real-time histogram-of-oriented-gradients implementation</div>
+        <div class="item-body">Optimized HOG computation with a lookup table and integral-image technique for a substantial speedup without compromising accuracy, making it suitable for real-time object detection.</div>
+        <div class="links"><a href="https://youtu.be/xMS9eZ2HjLA" target="_blank" rel="noopener">Demo video</a></div>
+      </div>
+      <div class="item">
+        <div class="item-title">Face Localization Using Active Shape Model</div>
+        <div class="item-meta">Undergraduate thesis</div>
+        <div class="item-body">Implemented Active Shape Models for face localization, including LBP-enhanced variants for robustness to illumination, and compared them with Active Appearance Models.</div>
+      </div>
+      <div class="item">
+        <div class="item-title">An Implementation of the ViBe Background Model</div>
+        <div class="item-meta">Foreground detection &amp; tracking</div>
+        <div class="item-body">Implemented the ViBe background model, processing each frame in roughly 10 ms and performing well for foreground object detection and tracking (evaluated on bird-tracking video).</div>
+        <div class="links"><a href="https://youtu.be/lQUcZwmnGnI" target="_blank" rel="noopener">Test video</a></div>
+      </div>
+      <div class="item">
+        <div class="item-title">BP Neural Network for Speech Recognition</div>
+        <div class="item-meta">Junior-year capstone project</div>
+        <div class="item-body">Implemented FFT and backpropagation from scratch to build a speech-recognition network, with three BP variants (standard, linear-activation, and annealing to avoid local minima) and a GUI for visualizing training data.</div>
+      </div>
+
+      <h3>Physics &amp; Quantum</h3>
+      <div class="item">
+        <div class="item-title">The Structure of Polarized Vortices in the Unitary Fermi Gas</div>
+        <div class="item-meta">Ph.D. thesis &middot; Washington State University</div>
+        <div class="item-body">Simulated the microscopic structure of polarized vortices in the unitary Fermi gas using the asymmetric superfluid local density approximation (ASLDA) density functional, exploring how vortices interact and evolve and how energy transfers between paired and unpaired particles.</div>
+      </div>
+      <div class="item">
+        <div class="item-title">Lithium Spectroscopy</div>
+        <div class="item-meta">Optical system for a lithium BEC experiment</div>
+        <div class="item-body">Developed the optical system for a lithium Bose&ndash;Einstein condensate experiment, focusing on laser cooling, repumping, imaging, and a push beam for creating a 2D Mott insulator. Built a saturated-absorption spectroscope to identify the transition line at 671 nm and designed a grating-tuned external-cavity diode laser system, resolving mode-hopping and stability issues.</div>
+        <div class="links"><a href="https://youtu.be/bV-Zy4wl7E8" target="_blank" rel="noopener">Demo video</a></div>
+      </div>
+      <div class="item">
+        <div class="item-title">Optical Dipole Potentials Using a Digital Micromirror Device</div>
+        <div class="item-meta">Laser wavefront control for ultracold atoms</div>
+        <div class="item-body">Used a digital micromirror device (DMD) as a spatial light modulator to generate arbitrary optical dipole potentials with controllable intensity and phase. Built the in-house control software for pattern design and simulation, and implemented phase-front correction, intensity modulation for uniform beams, and binary hologram generation.</div>
+        <div class="links">
+          <a href="https://youtu.be/wVVnHCZW3aU" target="_blank" rel="noopener">Real-time phase-map correction demo</a><span class="sep">|</span>
+          <a href="https://youtu.be/mnNFzinXEgw" target="_blank" rel="noopener">Phase-distortion map retrieval</a>
+        </div>
+      </div>
+      <div class="item">
+        <div class="item-title">Atom Chip D-Kick Simulation</div>
+        <div class="item-meta">NASA Cold Atom Laboratory (ISS microgravity)</div>
+        <div class="item-body">Simulated delta-kick cooling for NASA&rsquo;s Cold Atom Laboratory aboard the International Space Station, identifying optimal microchip current configurations to maximize cooling efficiency in microgravity.</div>
+        <div class="links"><a href="https://youtu.be/sg9vuqvpKRQ" target="_blank" rel="noopener">Demo video</a></div>
+      </div>
+
+      <h3>Software &amp; Mathematics</h3>
+      <div class="item">
+        <div class="item-title">Proof of the Relation Between Colliding Blocks and &pi;</div>
+        <div class="item-meta">Python simulation &middot; personal research</div>
+        <div class="item-body">Explored the classic block-collision system that outputs digits of &pi; through simulation and mathematics &mdash; for example, a mass ratio of 10<sup>8</sup> yields 31415 collisions.</div>
+        <div class="links">
+          <a href="https://github.com/Chunde/CollidingBlockPI" target="_blank" rel="noopener">CollidingBlockPI on GitHub</a><span class="sep">|</span>
+          <a href="https://youtu.be/FqE8Ok9khmc" target="_blank" rel="noopener">Demo video</a>
+        </div>
+      </div>
+    </section>
+
     <section id="publications">
       <h2>Publications</h2>
       <div class="item">
@@ -505,92 +756,6 @@
             <p>A laser can induce atom-light interactions through dipole interactions. In cold-atom physics, lasers are widely used to manipulate atoms in various ways, including Rabi flopping, dipole trapping, optical lattices, potential barriers, and phase masks. A key area of interest is the construction of quantum gas microscopes for single-site addressability, providing an efficient method to control the quantum state of individual cold atoms. When multiple sites form a lattice, the trapped atoms become useful for quantum computing applications. Achieving this requires exceptionally precise lattice generation, which is challenging due to optical aberrations in the setup. To correct for wavefront distortions, one effective approach is to use binary holograms to compensate for these imperfections.</p>
           </div>
         </details>
-      </div>
-    </section>
-
-    <section id="projects">
-      <h2>Research &amp; Engineering Projects</h2>
-      <h3>Physics &amp; Quantum</h3>
-      <div class="item">
-        <div class="item-title">The Structure of Polarized Vortices in the Unitary Fermi Gas</div>
-        <div class="item-meta">Ph.D. thesis &middot; Washington State University</div>
-        <div class="item-body">Simulated the microscopic structure of polarized vortices in the unitary Fermi gas using the asymmetric superfluid local density approximation (ASLDA) density functional, exploring how vortices interact and evolve and how energy transfers between paired and unpaired particles.</div>
-      </div>
-      <div class="item">
-        <div class="item-title">Lithium Spectroscopy</div>
-        <div class="item-meta">Optical system for a lithium BEC experiment</div>
-        <div class="item-body">Developed the optical system for a lithium Bose&ndash;Einstein condensate experiment, focusing on laser cooling, repumping, imaging, and a push beam for creating a 2D Mott insulator. Built a saturated-absorption spectroscope to identify the transition line at 671 nm and designed a grating-tuned external-cavity diode laser system, resolving mode-hopping and stability issues.</div>
-        <div class="links"><a href="https://youtu.be/bV-Zy4wl7E8" target="_blank" rel="noopener">Demo video</a></div>
-      </div>
-      <div class="item">
-        <div class="item-title">Optical Dipole Potentials Using a Digital Micromirror Device</div>
-        <div class="item-meta">Laser wavefront control for ultracold atoms</div>
-        <div class="item-body">Used a digital micromirror device (DMD) as a spatial light modulator to generate arbitrary optical dipole potentials with controllable intensity and phase. Built the in-house control software for pattern design and simulation, and implemented phase-front correction, intensity modulation for uniform beams, and binary hologram generation.</div>
-        <div class="links">
-          <a href="https://youtu.be/wVVnHCZW3aU" target="_blank" rel="noopener">Real-time phase-map correction demo</a><span class="sep">|</span>
-          <a href="https://youtu.be/mnNFzinXEgw" target="_blank" rel="noopener">Phase-distortion map retrieval</a>
-        </div>
-      </div>
-      <div class="item">
-        <div class="item-title">Atom Chip D-Kick Simulation</div>
-        <div class="item-meta">NASA Cold Atom Laboratory (ISS microgravity)</div>
-        <div class="item-body">Simulated delta-kick cooling for NASA&rsquo;s Cold Atom Laboratory aboard the International Space Station, identifying optimal microchip current configurations to maximize cooling efficiency in microgravity.</div>
-        <div class="links"><a href="https://youtu.be/sg9vuqvpKRQ" target="_blank" rel="noopener">Demo video</a></div>
-      </div>
-
-      <h3>Computer Vision &amp; Machine Learning</h3>
-      <div class="item">
-        <div class="item-title">Model-Based Deep Learning for Reinforcement Learning</div>
-        <div class="item-meta">Deep Q-Learning research</div>
-        <div class="item-body">Studied Deep Q-Learning and proposed a model-based approach that learns a probabilistic transition model with a convolutional network, reducing the amount of real-world data required through planning. Replicated DeepMind&rsquo;s Atari results on Breakout and trained agents on Pac-Man and Atlantis.</div>
-        <div class="links">
-          <a href="https://youtu.be/r3pb-ZDEKVg" target="_blank" rel="noopener">Pac-Man agent</a><span class="sep">|</span>
-          <a href="https://youtu.be/8GKjSAr-lwI" target="_blank" rel="noopener">Atlantis agent</a>
-        </div>
-      </div>
-      <div class="item">
-        <div class="item-title">Facial Expression Analysis Based on LBP Features</div>
-        <div class="item-meta">M.S. project &middot; Xiamen University</div>
-        <div class="item-body">Researched local binary patterns (LBP) for facial-expression classification, including micro-expressions. Implemented feature extraction and linear SVM training from scratch in C++, integrated with a C# GUI, and found a simple method to reduce data dimensions without compromising accuracy.</div>
-        <div class="links"><a href="https://youtu.be/X-5eZulzswo" target="_blank" rel="noopener">Demo video</a></div>
-      </div>
-      <div class="item">
-        <div class="item-title">Face Recognition Based on Gabor Feature</div>
-        <div class="item-meta">First major computer-vision project</div>
-        <div class="item-body">Independently designed and implemented the algorithms, including FFT and AdaBoost, with a real-time GUI. The project earned second prize in a national academic contest (Challenge Cup).</div>
-      </div>
-      <div class="item">
-        <div class="item-title">A Fast Implementation of HOG for Object Detection</div>
-        <div class="item-meta">Real-time histogram-of-oriented-gradients implementation</div>
-        <div class="item-body">Optimized HOG computation with a lookup table and integral-image technique for a substantial speedup without compromising accuracy, making it suitable for real-time object detection.</div>
-        <div class="links"><a href="https://youtu.be/xMS9eZ2HjLA" target="_blank" rel="noopener">Demo video</a></div>
-      </div>
-      <div class="item">
-        <div class="item-title">Face Localization Using Active Shape Model</div>
-        <div class="item-meta">Undergraduate thesis</div>
-        <div class="item-body">Implemented Active Shape Models for face localization, including LBP-enhanced variants for robustness to illumination, and compared them with Active Appearance Models.</div>
-      </div>
-      <div class="item">
-        <div class="item-title">An Implementation of the ViBe Background Model</div>
-        <div class="item-meta">Foreground detection &amp; tracking</div>
-        <div class="item-body">Implemented the ViBe background model, processing each frame in roughly 10 ms and performing well for foreground object detection and tracking (evaluated on bird-tracking video).</div>
-        <div class="links"><a href="https://youtu.be/lQUcZwmnGnI" target="_blank" rel="noopener">Test video</a></div>
-      </div>
-      <div class="item">
-        <div class="item-title">BP Neural Network for Speech Recognition</div>
-        <div class="item-meta">Junior-year capstone project</div>
-        <div class="item-body">Implemented FFT and backpropagation from scratch to build a speech-recognition network, with three BP variants (standard, linear-activation, and annealing to avoid local minima) and a GUI for visualizing training data.</div>
-      </div>
-
-      <h3>Software &amp; Mathematics</h3>
-      <div class="item">
-        <div class="item-title">Proof of the Relation Between Colliding Blocks and &pi;</div>
-        <div class="item-meta">Python simulation &middot; personal research</div>
-        <div class="item-body">Explored the classic block-collision system that outputs digits of &pi; through simulation and mathematics &mdash; for example, a mass ratio of 10<sup>8</sup> yields 31415 collisions.</div>
-        <div class="links">
-          <a href="https://github.com/Chunde/CollidingBlockPI" target="_blank" rel="noopener">CollidingBlockPI on GitHub</a><span class="sep">|</span>
-          <a href="https://youtu.be/FqE8Ok9khmc" target="_blank" rel="noopener">Demo video</a>
-        </div>
       </div>
     </section>
 
@@ -680,44 +845,6 @@
       </ul>
     </section>
 
-    <section id="skills">
-      <h2>Skills</h2>
-      <div class="grid">
-        <div>
-          <div class="item-title">Languages &amp; Software</div>
-          <div class="item-body"><span class="tag">C++</span><span class="tag">C#</span><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">JavaScript</span><span class="tag">HTML</span><span class="tag">CSS</span></div>
-        </div>
-        <div>
-          <div class="item-title">Data Science &amp; Machine Learning</div>
-          <div class="item-body"><span class="tag">MATLAB</span><span class="tag">R</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">PyTorch</span><span class="tag">TensorFlow</span><span class="tag">Deep Learning</span><span class="tag">Reinforcement Learning</span><span class="tag">Computer Vision</span><span class="tag">Signal Analysis</span><span class="tag">Optimization</span><span class="tag">Monte Carlo</span></div>
-        </div>
-        <div>
-          <div class="item-title">Physics</div>
-          <div class="item-body"><span class="tag">Cold-Atom Experiments</span><span class="tag">Theoretical Quantum Simulation</span><span class="tag">Lasers</span><span class="tag">Optics</span><span class="tag">Spectroscopy</span><span class="tag">Quantum Computing</span><span class="tag">Electromagnetism</span><span class="tag">Relativity</span><span class="tag">Thermal Statistics</span></div>
-        </div>
-        <div>
-          <div class="item-title">Robotics</div>
-          <div class="item-body"><span class="tag">Isaac Sim</span><span class="tag">ROS</span><span class="tag">Blender</span></div>
-        </div>
-        <div>
-          <div class="item-title">Biological Engineering</div>
-          <div class="item-body"><span class="tag">Gene Editing</span><span class="tag">PCR</span><span class="tag">Organic Chemistry</span><span class="tag">AlphaFold</span></div>
-        </div>
-        <div>
-          <div class="item-title">Visualization</div>
-          <div class="item-body"><span class="tag">Plotly</span><span class="tag">D3</span><span class="tag">Vega</span><span class="tag">Vega-Lite</span></div>
-        </div>
-        <div>
-          <div class="item-title">Hardware</div>
-          <div class="item-body"><span class="tag">Verilog</span><span class="tag">VHDL</span><span class="tag">FPGA</span><span class="tag">Arduino</span></div>
-        </div>
-        <div>
-          <div class="item-title">Infrastructure</div>
-          <div class="item-body"><span class="tag">Git</span><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">AWS</span><span class="tag">GCP</span><span class="tag">Azure</span><span class="tag">Linux</span></div>
-        </div>
-      </div>
-    </section>
-
     <section id="certifications">
       <h2>Certifications</h2>
       <ul>
@@ -731,8 +858,9 @@
     <section id="writing">
       <h2>Technical Writing &amp; Notes</h2>
       <p>
-        I keep an extensive technical notebook covering quantum physics, machine learning,
-        computational biology, and software engineering &mdash;
+        I keep an extensive technical notebook covering <strong>AI for biology, computational
+        biochemistry, and biological engineering</strong>, alongside quantum physics, machine
+        learning, and software engineering &mdash;
         <a href="https://www.mpi.ai/blog/" target="_blank" rel="noopener">browse the full blog</a>.
       </p>
       <details>
