@@ -259,19 +259,26 @@
     .gallery-hint { margin: 0 0 2px; font-size: 0.8rem; color: var(--muted); }
     .gallery-wrap { position: relative; margin: 14px 0 8px; }
     .gallery {
-      display: flex;
-      gap: 14px;
-      overflow-x: auto;
-      padding: 4px 4px 14px;
-      scroll-snap-type: x mandatory;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: thin;
-      scrollbar-color: #cbd5e1 transparent;
+      position: relative;
+      height: 340px;
+      margin: 0;
+      overflow: hidden;
+      perspective: 1400px;
+      -webkit-perspective: 1400px;
     }
-    .gallery::-webkit-scrollbar { height: 8px; }
-    .gallery::-webkit-scrollbar-track { background: transparent; }
-    .gallery::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
-    .gallery figure { flex: 0 0 400px; max-width: 86%; margin: 0; scroll-snap-align: start; }
+    .gallery figure {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 400px;
+      max-width: 78%;
+      margin: 0;
+      opacity: 0;
+      transform-origin: center center;
+      transition: transform 0.65s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.5s ease;
+      backface-visibility: hidden;
+      will-change: transform, opacity;
+    }
     .gallery img {
       display: block;
       width: 100%;
@@ -287,10 +294,11 @@
       font-size: 0.8rem;
       color: var(--muted);
       line-height: 1.4;
+      transition: opacity 0.4s ease;
     }
     .gallery-btn {
       position: absolute;
-      top: 42%;
+      top: 34%;
       transform: translateY(-50%);
       width: 34px;
       height: 34px;
@@ -403,7 +411,9 @@
     @media (max-width: 640px) {
       .wrap { padding: 18px 16px 32px; }
       h1 { font-size: 1.9rem; }
-      .gallery figure { flex-basis: 82vw; max-width: 82vw; }
+      .gallery { height: 300px; }
+      .gallery figure { width: 300px; max-width: 82%; }
+      .gallery figcaption { font-size: 0.75rem; }
       .gallery-btn { width: 30px; height: 30px; }
       .back-to-top { right: 14px; bottom: 16px; width: 40px; height: 40px; }
     }
@@ -412,6 +422,9 @@
       body { background: #fff; }
       .wrap { max-width: none; padding: 0; }
       .outline-wrap, .back-to-top, .lightbox { display: none; }
+      .gallery { height: auto; overflow: visible; perspective: none; }
+      .gallery figure { position: static; width: auto; max-width: 100%; opacity: 1 !important; transform: none !important; margin: 0 0 12px; }
+      .gallery-btn { display: none; }
       a { color: var(--ink) !important; text-decoration: none !important; }
       details { border-left: none; }
       section { margin-bottom: 18px; }
@@ -522,7 +535,7 @@
             virtual-cell modeling, and single-cell analysis.
           </p>
         </div>
-        <p class="gallery-hint">Scroll horizontally to browse &middot; click any screenshot to enlarge</p>
+        <p class="gallery-hint">Auto-rotating 3D gallery &middot; hover to pause &middot; click any screenshot to enlarge</p>
         <div class="gallery-wrap">
           <div class="gallery" id="gallery">
           <figure>
@@ -924,17 +937,68 @@
         });
       }
 
-      // Horizontal gallery controls
+      // 3D rotating gallery carousel
       var gallery = document.getElementById('gallery');
-      function scrollGallery(direction) {
-        if (!gallery) return;
-        var amount = Math.max(300, gallery.clientWidth * 0.8);
-        gallery.scrollBy({ left: direction * amount, behavior: 'smooth' });
-      }
+      var galleryWrap = gallery ? gallery.parentElement : null;
       var galleryPrev = document.querySelector('.gallery-prev');
       var galleryNext = document.querySelector('.gallery-next');
-      if (galleryPrev) galleryPrev.addEventListener('click', function () { scrollGallery(-1); });
-      if (galleryNext) galleryNext.addEventListener('click', function () { scrollGallery(1); });
+      var gallerySlides = gallery ? Array.prototype.filter.call(gallery.children, function (el) {
+        return el.tagName === 'FIGURE';
+      }) : [];
+      var galleryIndex = 0;
+      var galleryTimer = null;
+      var galleryHover = false;
+      var galleryPausedByLightbox = false;
+      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var GALLERY_DELAY = 3500;
+
+      function layoutGallery() {
+        if (!gallerySlides.length) return;
+        var n = gallerySlides.length;
+        gallerySlides.forEach(function (slide, i) {
+          var offset = i - galleryIndex;
+          if (offset > n / 2) offset -= n;
+          if (offset < -n / 2) offset += n;
+          var abs = Math.abs(offset);
+          var scale, z, opacity, zi;
+          if (abs === 0) { scale = 1; z = 0; opacity = 1; zi = 10; }
+          else if (abs === 1) { scale = 0.78; z = -90; opacity = 0.82; zi = 9; }
+          else if (abs === 2) { scale = 0.6; z = -180; opacity = 0.25; zi = 8; }
+          else if (abs === 3) { scale = 0.48; z = -240; opacity = 0.1; zi = 7; }
+          else { scale = 0.4; z = -260; opacity = 0; zi = 1; }
+          slide.style.transform = 'translateX(calc(-50% + ' + (offset * 62) + '%)) translateZ(' + z + 'px) rotateY(' + (offset * -26) + 'deg) scale(' + scale + ')';
+          slide.style.opacity = opacity;
+          slide.style.zIndex = zi;
+          slide.style.pointerEvents = abs <= 2 ? 'auto' : 'none';
+          var caption = slide.querySelector('figcaption');
+          if (caption) caption.style.opacity = abs === 0 ? 1 : 0;
+        });
+      }
+      function stepGallery(direction) {
+        if (!gallerySlides.length) return;
+        galleryIndex = (galleryIndex + direction + gallerySlides.length) % gallerySlides.length;
+        layoutGallery();
+      }
+      function startGallery() {
+        if (galleryTimer || reduceMotion || galleryHover || galleryPausedByLightbox || !gallerySlides.length) return;
+        galleryTimer = window.setInterval(function () { stepGallery(1); }, GALLERY_DELAY);
+      }
+      function stopGallery() {
+        if (galleryTimer) { window.clearInterval(galleryTimer); galleryTimer = null; }
+      }
+      if (gallerySlides.length) {
+        layoutGallery();
+        startGallery();
+        if (galleryWrap && window.matchMedia('(hover: hover)').matches) {
+          galleryWrap.addEventListener('mouseenter', function () { galleryHover = true; stopGallery(); });
+          galleryWrap.addEventListener('mouseleave', function () { galleryHover = false; startGallery(); });
+        }
+        if (galleryPrev) galleryPrev.addEventListener('click', function () { stepGallery(-1); stopGallery(); startGallery(); });
+        if (galleryNext) galleryNext.addEventListener('click', function () { stepGallery(1); stopGallery(); startGallery(); });
+        document.addEventListener('visibilitychange', function () {
+          if (document.hidden) stopGallery(); else startGallery();
+        });
+      }
 
       // Project screenshot lightbox
       var lightbox = document.getElementById('lightbox');
@@ -945,6 +1009,8 @@
         if (!lightbox) return;
         lightbox.classList.remove('open');
         document.body.style.overflow = '';
+        galleryPausedByLightbox = false;
+        startGallery();
       }
       if (lightbox && lightboxImg) {
         document.querySelectorAll('.gallery img').forEach(function (img) {
@@ -954,6 +1020,8 @@
             lightboxImg.src = img.currentSrc || img.src;
             lightboxImg.alt = img.alt;
             if (lightboxCaption) lightboxCaption.innerHTML = caption ? caption.innerHTML : '';
+            galleryPausedByLightbox = true;
+            stopGallery();
             lightbox.classList.add('open');
             document.body.style.overflow = 'hidden';
           });
