@@ -256,13 +256,22 @@
     .feature .item-title { font-size: 1.1rem; }
     .feature ul { margin-top: 6px; }
     /* ---------- gallery & lightbox ---------- */
+    .gallery-hint { margin: 0 0 2px; font-size: 0.8rem; color: var(--muted); }
+    .gallery-wrap { position: relative; margin: 14px 0 8px; }
     .gallery {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      display: flex;
       gap: 14px;
-      margin: 14px 0 8px;
+      overflow-x: auto;
+      padding: 4px 4px 14px;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: #cbd5e1 transparent;
     }
-    .gallery figure { margin: 0; }
+    .gallery::-webkit-scrollbar { height: 8px; }
+    .gallery::-webkit-scrollbar-track { background: transparent; }
+    .gallery::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+    .gallery figure { flex: 0 0 400px; max-width: 86%; margin: 0; scroll-snap-align: start; }
     .gallery img {
       display: block;
       width: 100%;
@@ -279,6 +288,27 @@
       color: var(--muted);
       line-height: 1.4;
     }
+    .gallery-btn {
+      position: absolute;
+      top: 42%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--ink);
+      font-size: 1rem;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gallery-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .gallery-prev { left: 6px; }
+    .gallery-next { right: 6px; }
     .lightbox {
       position: fixed;
       inset: 0;
@@ -373,7 +403,8 @@
     @media (max-width: 640px) {
       .wrap { padding: 18px 16px 32px; }
       h1 { font-size: 1.9rem; }
-      .gallery { grid-template-columns: 1fr; }
+      .gallery figure { flex-basis: 82vw; max-width: 82vw; }
+      .gallery-btn { width: 30px; height: 30px; }
       .back-to-top { right: 14px; bottom: 16px; width: 40px; height: 40px; }
     }
     /* ---------- print ---------- */
@@ -491,7 +522,9 @@
             virtual-cell modeling, and single-cell analysis.
           </p>
         </div>
-        <div class="gallery">
+        <p class="gallery-hint">Scroll horizontally to browse &middot; click any screenshot to enlarge</p>
+        <div class="gallery-wrap">
+          <div class="gallery" id="gallery">
           <figure>
             <img src="assets/img/virtual-bio-lab-dashboard.webp" alt="Virtual Bio Lab dashboard showing 21 life-science AI services, system health, and recent lab activity" loading="lazy" />
             <figcaption><strong>Service dashboard</strong> &mdash; 21 registered life-science AI services with live health status, recent campaigns, and one-click quick actions.</figcaption>
@@ -540,6 +573,9 @@
             <img src="assets/img/virtual-bio-lab-assistant.webp" alt="AI Assistant interface listing the services and workflows it can run in Virtual Bio Lab" loading="lazy" />
             <figcaption><strong>AI Assistant</strong> &mdash; natural-language interface that can run services, manage jobs, and generate reusable lab pipelines automatically.</figcaption>
           </figure>
+          </div>
+          <button class="gallery-btn gallery-prev" type="button" aria-label="Scroll gallery left">&#8592;</button>
+          <button class="gallery-btn gallery-next" type="button" aria-label="Scroll gallery right">&#8594;</button>
         </div>
         <div class="item-body">
           <ul>
@@ -889,6 +925,18 @@
         });
       }
 
+      // Horizontal gallery controls
+      var gallery = document.getElementById('gallery');
+      function scrollGallery(direction) {
+        if (!gallery) return;
+        var amount = Math.max(300, gallery.clientWidth * 0.8);
+        gallery.scrollBy({ left: direction * amount, behavior: 'smooth' });
+      }
+      var galleryPrev = document.querySelector('.gallery-prev');
+      var galleryNext = document.querySelector('.gallery-next');
+      if (galleryPrev) galleryPrev.addEventListener('click', function () { scrollGallery(-1); });
+      if (galleryNext) galleryNext.addEventListener('click', function () { scrollGallery(1); });
+
       // Project screenshot lightbox
       var lightbox = document.getElementById('lightbox');
       var lightboxImg = document.getElementById('lightbox-img');
@@ -912,7 +960,7 @@
           });
         });
         lightbox.addEventListener('click', function (e) {
-          if (e.target === lightbox) closeLightbox();
+          if (e.target !== lightboxImg) closeLightbox();
         });
         if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
         document.addEventListener('keydown', function (e) {
