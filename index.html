@@ -255,20 +255,74 @@
     }
     .feature .item-title { font-size: 1.1rem; }
     .feature ul { margin-top: 6px; }
-    .project-figure { margin: 14px 0 12px; }
-    .project-figure img {
+    /* ---------- gallery & lightbox ---------- */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 14px 0 8px;
+    }
+    .gallery figure { margin: 0; }
+    .gallery img {
       display: block;
       width: 100%;
       height: auto;
       border-radius: 8px;
       border: 1px solid var(--line);
+      cursor: zoom-in;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .project-figure figcaption {
+    .gallery img:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14); }
+    .gallery figcaption {
       margin-top: 6px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--muted);
       line-height: 1.4;
     }
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+      background: rgba(8, 12, 20, 0.88);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s ease, visibility 0.2s;
+    }
+    .lightbox.open { opacity: 1; visibility: visible; }
+    .lightbox figure { margin: 0; max-width: 96vw; }
+    .lightbox img {
+      display: block;
+      max-width: 96vw;
+      max-height: 82vh;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .lightbox figcaption {
+      color: #d1d5db;
+      font-size: 0.85rem;
+      line-height: 1.45;
+      margin-top: 10px;
+      max-width: 96vw;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 16px;
+      right: 22px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(17, 24, 39, 0.7);
+      color: #fff;
+      font-size: 1.4rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .lightbox-close:hover { background: var(--accent); border-color: var(--accent); }
     .open-to {
       background: var(--accent-soft);
       border-left: 3px solid var(--accent);
@@ -319,13 +373,14 @@
     @media (max-width: 640px) {
       .wrap { padding: 18px 16px 32px; }
       h1 { font-size: 1.9rem; }
+      .gallery { grid-template-columns: 1fr; }
       .back-to-top { right: 14px; bottom: 16px; width: 40px; height: 40px; }
     }
     /* ---------- print ---------- */
     @media print {
       body { background: #fff; }
       .wrap { max-width: none; padding: 0; }
-      .outline-wrap, .back-to-top { display: none; }
+      .outline-wrap, .back-to-top, .lightbox { display: none; }
       a { color: var(--ink) !important; text-decoration: none !important; }
       details { border-left: none; }
       section { margin-bottom: 18px; }
@@ -426,30 +481,55 @@
       <div class="feature">
         <div class="item-title">Virtual Bio Lab &mdash; AI-powered biomedicine research platform</div>
         <div class="item-meta">Personal project &middot; ongoing &middot; Electron, React, TypeScript, Fastify, Python, SQLite, Docker/NIM, MCP</div>
-        <figure class="project-figure">
-          <img src="assets/img/virtual-bio-lab-foldscape.webp" alt="FoldScape AlphaFold 3 workspace in Virtual Bio Lab, showing a 3D protein structure, job queue, and pLDDT and PTM confidence panels" loading="lazy" />
-          <figcaption><strong>FoldScape</strong>, part of Virtual Bio Lab: an AlphaFold 3 workspace with a live job queue, 3D structure viewer, pLDDT/PTM quality metrics, and per-residue confidence plots.</figcaption>
-        </figure>
         <div class="item-body">
           <p>
             I designed and built a desktop <em>virtual bench</em> that unifies life-science AI
             services, jobs, data, and analysis in one workspace. Started from NVIDIA&rsquo;s
             open-source BioNeMo Agent Toolkit and evolved into a full research platform, it covers
-            the design &rarr; validate &rarr; analyze loop:
+            the design &rarr; validate &rarr; analyze loop plus pipelines, closed-loop campaigns,
+            virtual-cell modeling, and single-cell analysis.
           </p>
+        </div>
+        <div class="gallery">
+          <figure>
+            <img src="assets/img/virtual-bio-lab-dashboard.webp" alt="Virtual Bio Lab dashboard showing 21 life-science AI services, system health, and recent lab activity" loading="lazy" />
+            <figcaption><strong>Service dashboard</strong> &mdash; 21 registered life-science AI services with live health status, recent campaigns, and one-click quick actions.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/virtual-bio-lab-pipeline.webp" alt="Pipeline Editor showing the Virtual Cell Response template with State Predict Response connected to Flow Render Single Cells" loading="lazy" />
+            <figcaption><strong>Pipeline Editor</strong> &mdash; the Virtual Cell Response workflow (State &rarr; Flow), with reusable templates for ligand optimization, design/validation, screening/docking, and drug synergy.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/virtual-bio-lab-single-cell.webp" alt="Single Cell Flow Cytometry workspace showing interactive gating, biaxial plots, histograms, and population statistics" loading="lazy" />
+            <figcaption><strong>Single Cell &mdash; Flow Cytometry</strong> &mdash; virtual-cell or real FCS analysis with interactive gating, biaxial plots, histograms, 2-D embeddings, and marker statistics.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/virtual-bio-lab-virtual-cell.webp" alt="Virtual Cell State perturbation prediction showing volcano and expression plots" loading="lazy" />
+            <figcaption><strong>Virtual Cell &mdash; State</strong> &mdash; perturbation-response predictions with differential-expression statistics, volcano and expression plots, and a closed-loop campaign launcher.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/virtual-bio-lab-design.webp" alt="Sequence Design workspace showing ProteinMPNN inverse folding results and validation actions" loading="lazy" />
+            <figcaption><strong>Sequence Design</strong> &mdash; ProteinMPNN inverse folding results with scoring, recovery, pTM, and batch validation against AlphaFold 3.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/virtual-bio-lab-assistant.webp" alt="AI Assistant interface listing the services and workflows it can run in Virtual Bio Lab" loading="lazy" />
+            <figcaption><strong>AI Assistant</strong> &mdash; a natural-language interface that can run services, manage jobs, and execute reusable lab skills.</figcaption>
+          </figure>
+        </div>
+        <div class="item-body">
           <ul>
-            <li><strong>Protein design and structure prediction</strong> &mdash; ProteinMPNN inverse folding, AlphaFold 3, RFdiffusion, BindCraft2, Boltz-2, ESMFold2, OpenFold2, MSA-Search; RMSD ranking, pLDDT/PAE analysis, and parameter sweeps.</li>
-            <li><strong>Molecular discovery and genomics</strong> &mdash; DiffDock molecular docking, GenMol and MolMIM small-molecule generation and optimization, Evo 2 DNA design, codon optimization, OpenDDE, OpenFE, and TMol.</li>
-            <li><strong>Virtual cell and single-cell analysis</strong> &mdash; State perturbation-response prediction, a Cell-Eval scoring harness, flow-cytometry (FCS) import with interactive gating, embeddings and k-means metacells, plus MONAI Physio, CellGemma, and MedGemma workspaces.</li>
-            <li><strong>AI orchestration</strong> &mdash; LLM-guided closed-loop campaigns (strategize &rarr; execute &rarr; validate &rarr; evaluate) with SQLite persistence, Pareto/lineage tracking, a visual pipeline builder, and a chat assistant with MCP tools.</li>
-            <li><strong>Interactive 3D visualization</strong> &mdash; a 3Dmol.js validation viewer with Kabsch RMSD overlays, plus FoldScape, a from-scratch Three.js protein-folding explorer that computes radius of gyration, RMSD, hydrogen bonds, salt bridges, SASA, contact formation, and an energy funnel live from coordinates.</li>
+            <li><strong>Service catalog</strong> &mdash; a unified registry of life-science AI services for protein design, structure prediction, docking, small molecules, genomics, and cell/medical models, with health checks, start/stop controls, and job management.</li>
+            <li><strong>Pipeline Editor</strong> &mdash; drag-and-drop workflows with reusable templates such as Virtual Cell Response (State &rarr; Flow), Drug Combination (Synergy), Design + Validate, Screen + Dock, and the NISE Ligand Optimizer (MolMIM &rarr; DiffDock &rarr; Boltz2).</li>
+            <li><strong>Closed-loop AI campaigns</strong> &mdash; LLM-guided strategize &rarr; execute &rarr; validate &rarr; evaluate loops with SQLite persistence, Pareto/lineage tracking, exportable reports, and a chat assistant with MCP tools.</li>
+            <li><strong>Virtual cell &amp; flow cytometry</strong> &mdash; State perturbation-response predictions, a Cell-Eval scoring harness, and single-cell analysis on virtual-cell or real FCS data with interactive gating, marker heatmaps, embeddings, and k-means metacells.</li>
+            <li><strong>Structural analysis &amp; design</strong> &mdash; ProteinMPNN inverse folding, AlphaFold 3 validation, Kabsch RMSD overlays in a 3Dmol.js viewer, pLDDT/PAE confidence analysis, and parameter sweeps.</li>
           </ul>
           <p>
             The platform spans 20+ registered AI services and 25+ interactive workspaces,
             orchestrated across local processes, Docker NIM containers, GPU workloads via WSL, and
             remote APIs. I built the service registry, orchestration engine, database layer,
-            visualization, and UI, including test-covered service adapters such as a 38-test
-            BindCraft2 adapter.
+            pipeline editor, visualization, and UI, with test-covered service adapters such as a
+            38-test BindCraft2 adapter.
           </p>
           <p>
             My goal is to make state-of-the-art life-science models accessible through a coherent
@@ -557,7 +637,7 @@
       <div class="compact-skills">
         <p><strong>AI for Biology:</strong> Protein design &amp; folding &middot; AlphaFold 3 / structure prediction &middot; Molecular docking &middot; Drug discovery &middot; Virtual-cell &amp; single-cell analysis &middot; Genomics &middot; Bioinformatics</p>
         <p><strong>Software &amp; ML:</strong> Python, TypeScript, React/Electron, Fastify/FastAPI, C++/C#, SQL/SQLite &middot; PyTorch, TensorFlow, NumPy, Pandas, deep learning, reinforcement learning, computer vision, LLM agents (MCP) &middot; Git, Docker, Linux/WSL, GPU</p>
-        <p><strong>Scientific Computing:</strong> Quantum simulation, cold-atom experiments, optics &amp; spectroscopy, quantum computing &middot; 3Dmol.js, Three.js, Plotly &middot; ROS/Isaac Sim, Verilog/VHDL/FPGA</p>
+        <p><strong>Scientific Computing:</strong> Quantum simulation, cold-atom experiments, optics &amp; spectroscopy, quantum computing &middot; 3Dmol.js, Plotly &middot; ROS/Isaac Sim, Verilog/VHDL/FPGA</p>
       </div>
     </section>
 
@@ -677,6 +757,14 @@
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
   </button>
 
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer">
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close image viewer">&times;</button>
+    <figure>
+      <img id="lightbox-img" alt="" />
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
   <script>
     (function () {
       var outlineWrap = document.querySelector('.outline-wrap');
@@ -771,6 +859,37 @@
       if (backToTop) {
         backToTop.addEventListener('click', function () {
           window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      // Project screenshot lightbox
+      var lightbox = document.getElementById('lightbox');
+      var lightboxImg = document.getElementById('lightbox-img');
+      var lightboxCaption = document.getElementById('lightbox-caption');
+      var lightboxClose = document.getElementById('lightbox-close');
+      function closeLightbox() {
+        if (!lightbox) return;
+        lightbox.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+      if (lightbox && lightboxImg) {
+        document.querySelectorAll('.gallery img').forEach(function (img) {
+          img.addEventListener('click', function () {
+            var figure = img.closest('figure');
+            var caption = figure ? figure.querySelector('figcaption') : null;
+            lightboxImg.src = img.currentSrc || img.src;
+            lightboxImg.alt = img.alt;
+            if (lightboxCaption) lightboxCaption.innerHTML = caption ? caption.innerHTML : '';
+            lightbox.classList.add('open');
+            document.body.style.overflow = 'hidden';
+          });
+        });
+        lightbox.addEventListener('click', function (e) {
+          if (e.target === lightbox) closeLightbox();
+        });
+        if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') closeLightbox();
         });
       }
     })();
