@@ -471,10 +471,11 @@
         My interest in biology grew out of my physics training: I am fascinated by how cells use
         protein molecular machines to maintain electrochemical gradients, how DNA encodes a
         computational language, and how tools such as AlphaFold are turning molecular biology into
-        an engineering discipline. I have built on that curiosity through systematic self-study
-        &mdash; molecular docking, CRISPR epigenome editing, protein design, the
-        ubiquitin&ndash;proteasome system, single-cell analysis &mdash; and by turning what I learn
-        into working software.
+        an engineering discipline. I have been learning core biology through self-study &mdash;
+        <strong>Developmental Biology</strong> and <strong>Molecular Biology of the Cell</strong>
+        &mdash; alongside molecular docking, CRISPR epigenome editing, protein design, the
+        ubiquitin&ndash;proteasome system, and single-cell analysis, and I turn what I learn into
+        working software.
       </p>
 
       <h3>Featured project &mdash; Virtual Bio Lab</h3>
@@ -496,31 +497,57 @@
             <figcaption><strong>Service dashboard</strong> &mdash; 21 registered life-science AI services with live health status, recent campaigns, and one-click quick actions.</figcaption>
           </figure>
           <figure>
-            <img src="assets/img/virtual-bio-lab-pipeline.webp" alt="Pipeline Editor showing the Virtual Cell Response template with State Predict Response connected to Flow Render Single Cells" loading="lazy" />
-            <figcaption><strong>Pipeline Editor</strong> &mdash; the Virtual Cell Response workflow (State &rarr; Flow), with reusable templates for ligand optimization, design/validation, screening/docking, and drug synergy.</figcaption>
+            <img src="assets/img/virtual-bio-lab-alphafold3.webp" alt="AlphaFold 3 page in Virtual Bio Lab for protein, DNA, RNA, ligand, and ion structure prediction with job history" loading="lazy" />
+            <figcaption><strong>AlphaFold 3</strong> &mdash; entity-based structure prediction for proteins, DNA, RNA, ligands, and ions, with local AF3 service status and completed job history.</figcaption>
           </figure>
           <figure>
-            <img src="assets/img/virtual-bio-lab-single-cell.webp" alt="Single Cell Flow Cytometry workspace showing interactive gating, biaxial plots, histograms, and population statistics" loading="lazy" />
-            <figcaption><strong>Single Cell &mdash; Flow Cytometry</strong> &mdash; virtual-cell or real FCS analysis with interactive gating, biaxial plots, histograms, 2-D embeddings, and marker statistics.</figcaption>
+            <img src="assets/img/virtual-bio-lab-pipeline-design.webp" alt="Pipeline Editor showing a Design + Validate workflow with ProteinMPNN, AlphaFold 3, and sequence analysis nodes connected" loading="lazy" />
+            <figcaption><strong>Pipeline Editor &mdash; Design + Validate</strong> &mdash; AlphaFold 3 composed with ProteinMPNN and sequence analysis, showing how AF3 plugs into multi-service workflows.</figcaption>
           </figure>
           <figure>
-            <img src="assets/img/virtual-bio-lab-virtual-cell.webp" alt="Virtual Cell State perturbation prediction showing volcano and expression plots" loading="lazy" />
-            <figcaption><strong>Virtual Cell &mdash; State</strong> &mdash; perturbation-response predictions with differential-expression statistics, volcano and expression plots, and a closed-loop campaign launcher.</figcaption>
+            <img src="assets/img/virtual-bio-lab-esmfold2.webp" alt="ESMFold2 workspace for fast MSA-free protein folding with an explainer and sequence input" loading="lazy" />
+            <figcaption><strong>ESMFold2</strong> &mdash; fast MSA-free protein folding via a protein language model, with an in-app explainer and sequence input controls.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/virtual-bio-lab-rfdiffusion.webp" alt="RFdiffusion workspace for de novo protein backbone design and motif scaffolding" loading="lazy" />
+            <figcaption><strong>RFdiffusion</strong> &mdash; de novo protein backbone design and motif scaffolding with design presets and a local NIM service.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/virtual-bio-lab-molmim.webp" alt="MolMIM molecular optimization workspace with seed SMILES and property controls" loading="lazy" />
+            <figcaption><strong>MolMIM</strong> &mdash; controlled small-molecule optimization in a learned latent space (QED / LogP) with seed SMILES and live results.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/virtual-bio-lab-evo2.webp" alt="Evo2 genomic foundation model workspace for DNA generation and mutation-effect prediction" loading="lazy" />
+            <figcaption><strong>Evo2</strong> &mdash; genomic foundation model for DNA generation, mutation-effect prediction, and cross-species sequence design.</figcaption>
           </figure>
           <figure>
             <img src="assets/img/virtual-bio-lab-design.webp" alt="Sequence Design workspace showing ProteinMPNN inverse folding results and validation actions" loading="lazy" />
             <figcaption><strong>Sequence Design</strong> &mdash; ProteinMPNN inverse folding results with scoring, recovery, pTM, and batch validation against AlphaFold 3.</figcaption>
           </figure>
           <figure>
+            <img src="assets/img/virtual-bio-lab-pipeline.webp" alt="Pipeline Editor showing the Virtual Cell Response template with State Predict Response connected to Flow Render Single Cells" loading="lazy" />
+            <figcaption><strong>Pipeline Editor &mdash; Virtual Cell Response</strong> &mdash; the State &rarr; Flow workflow that predicts a perturbation response and renders it as single-cell populations.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/virtual-bio-lab-virtual-cell.webp" alt="Virtual Cell State perturbation prediction showing volcano and expression plots" loading="lazy" />
+            <figcaption><strong>Virtual Cell &mdash; State</strong> &mdash; perturbation-response predictions with differential-expression statistics, volcano and expression plots, and a closed-loop campaign launcher.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/virtual-bio-lab-single-cell.webp" alt="Single Cell Flow Cytometry workspace showing interactive gating, biaxial plots, histograms, and population statistics" loading="lazy" />
+            <figcaption><strong>Single Cell &mdash; Flow Cytometry</strong> &mdash; virtual-cell or real FCS analysis with interactive gating, biaxial plots, histograms, 2-D embeddings, and marker statistics.</figcaption>
+          </figure>
+          <figure>
             <img src="assets/img/virtual-bio-lab-assistant.webp" alt="AI Assistant interface listing the services and workflows it can run in Virtual Bio Lab" loading="lazy" />
-            <figcaption><strong>AI Assistant</strong> &mdash; a natural-language interface that can run services, manage jobs, and execute reusable lab skills.</figcaption>
+            <figcaption><strong>AI Assistant</strong> &mdash; natural-language interface that can run services, manage jobs, and generate reusable lab pipelines automatically.</figcaption>
           </figure>
         </div>
         <div class="item-body">
           <ul>
             <li><strong>Service catalog</strong> &mdash; a unified registry of life-science AI services for protein design, structure prediction, docking, small molecules, genomics, and cell/medical models, with health checks, start/stop controls, and job management.</li>
-            <li><strong>Pipeline Editor</strong> &mdash; drag-and-drop workflows with reusable templates such as Virtual Cell Response (State &rarr; Flow), Drug Combination (Synergy), Design + Validate, Screen + Dock, and the NISE Ligand Optimizer (MolMIM &rarr; DiffDock &rarr; Boltz2).</li>
-            <li><strong>Closed-loop AI campaigns</strong> &mdash; LLM-guided strategize &rarr; execute &rarr; validate &rarr; evaluate loops with SQLite persistence, Pareto/lineage tracking, exportable reports, and a chat assistant with MCP tools.</li>
+            <li><strong>Composable services</strong> &mdash; AlphaFold 3 is not a standalone page: it plugs directly into ProteinMPNN design/validation workflows, sequence analysis, LLM campaigns, and other services through the same job and pipeline interfaces.</li>
+            <li><strong>Pipeline Editor</strong> &mdash; drag-and-drop workflows with reusable templates such as Design + Validate (ProteinMPNN &rarr; AlphaFold 3 &rarr; sequence analysis), Virtual Cell Response (State &rarr; Flow), Drug Combination (Synergy), Screen + Dock, and the NISE Ligand Optimizer (MolMIM &rarr; DiffDock &rarr; Boltz2).</li>
+            <li><strong>AI Assistant &amp; auto-generated pipelines</strong> &mdash; a chat assistant with MCP tools that can run services, manage jobs, and compose pipelines automatically from natural-language requests, such as generating a State &rarr; Flow virtual-cell response workflow.</li>
+            <li><strong>Closed-loop AI campaigns</strong> &mdash; LLM-guided strategize &rarr; execute &rarr; validate &rarr; evaluate loops with SQLite persistence, Pareto/lineage tracking, and exportable reports.</li>
             <li><strong>Virtual cell &amp; flow cytometry</strong> &mdash; State perturbation-response predictions, a Cell-Eval scoring harness, and single-cell analysis on virtual-cell or real FCS data with interactive gating, marker heatmaps, embeddings, and k-means metacells.</li>
             <li><strong>Structural analysis &amp; design</strong> &mdash; ProteinMPNN inverse folding, AlphaFold 3 validation, Kabsch RMSD overlays in a 3Dmol.js viewer, pLDDT/PAE confidence analysis, and parameter sweeps.</li>
           </ul>
