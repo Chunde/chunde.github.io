@@ -361,6 +361,27 @@
       cursor: pointer;
     }
     .lightbox-close:hover { background: var(--accent); border-color: var(--accent); }
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(17, 24, 39, 0.72);
+      color: #fff;
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+    .lightbox-nav:hover { background: var(--accent); border-color: var(--accent); }
+    .lightbox-prev { left: 18px; }
+    .lightbox-next { right: 18px; }
     .open-to {
       background: var(--accent-soft);
       border-left: 3px solid var(--accent);
@@ -834,6 +855,8 @@
 
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer">
     <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close image viewer">&times;</button>
+    <button class="lightbox-nav lightbox-prev" id="lightbox-prev" type="button" aria-label="Previous image">&#8592;</button>
+    <button class="lightbox-nav lightbox-next" id="lightbox-next" type="button" aria-label="Next image">&#8594;</button>
     <figure>
       <img id="lightbox-img" alt="" />
       <figcaption id="lightbox-caption"></figcaption>
@@ -1005,6 +1028,20 @@
       var lightboxImg = document.getElementById('lightbox-img');
       var lightboxCaption = document.getElementById('lightbox-caption');
       var lightboxClose = document.getElementById('lightbox-close');
+      var lightboxPrev = document.getElementById('lightbox-prev');
+      var lightboxNext = document.getElementById('lightbox-next');
+      var lightboxImages = Array.prototype.slice.call(document.querySelectorAll('.gallery img'));
+      var lightboxIndex = 0;
+      function showLightboxImage(index) {
+        if (!lightboxImages.length) return;
+        lightboxIndex = (index + lightboxImages.length) % lightboxImages.length;
+        var img = lightboxImages[lightboxIndex];
+        var figure = img.closest('figure');
+        var caption = figure ? figure.querySelector('figcaption') : null;
+        lightboxImg.src = img.currentSrc || img.src;
+        lightboxImg.alt = img.alt;
+        if (lightboxCaption) lightboxCaption.innerHTML = caption ? caption.innerHTML : '';
+      }
       function closeLightbox() {
         if (!lightbox) return;
         lightbox.classList.remove('open');
@@ -1013,13 +1050,9 @@
         startGallery();
       }
       if (lightbox && lightboxImg) {
-        document.querySelectorAll('.gallery img').forEach(function (img) {
+        lightboxImages.forEach(function (img, index) {
           img.addEventListener('click', function () {
-            var figure = img.closest('figure');
-            var caption = figure ? figure.querySelector('figcaption') : null;
-            lightboxImg.src = img.currentSrc || img.src;
-            lightboxImg.alt = img.alt;
-            if (lightboxCaption) lightboxCaption.innerHTML = caption ? caption.innerHTML : '';
+            showLightboxImage(index);
             galleryPausedByLightbox = true;
             stopGallery();
             lightbox.classList.add('open');
@@ -1030,8 +1063,19 @@
           if (e.target !== lightboxImg) closeLightbox();
         });
         if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+        if (lightboxPrev) lightboxPrev.addEventListener('click', function (e) {
+          e.stopPropagation();
+          showLightboxImage(lightboxIndex - 1);
+        });
+        if (lightboxNext) lightboxNext.addEventListener('click', function (e) {
+          e.stopPropagation();
+          showLightboxImage(lightboxIndex + 1);
+        });
         document.addEventListener('keydown', function (e) {
           if (e.key === 'Escape') closeLightbox();
+          if (!lightbox.classList.contains('open')) return;
+          if (e.key === 'ArrowLeft') { e.preventDefault(); showLightboxImage(lightboxIndex - 1); }
+          if (e.key === 'ArrowRight') { e.preventDefault(); showLightboxImage(lightboxIndex + 1); }
         });
       }
     })();
